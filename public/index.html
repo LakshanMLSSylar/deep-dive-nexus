@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DEEP DIVE NEXUS</title>
+<meta name="description" content="DEEP DIVE NEXUS – Science and Gaming. Explore Beyond the Surface.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b16;--card:#0f1628;--text:#e6ecff;--sub:#8e9ac0;--cy:#00e5ff;--pu:#a855ff;--line:#1f2b4a;--glow:rgba(0,229,255,.18)}
+@media (prefers-color-scheme:light){:root{--bg:#eef3fb;--card:#fff;--text:#12182b;--sub:#56628a;--cy:#0088b3;--pu:#7a2fd6;--line:#d3dcf0;--glow:rgba(0,136,179,.12)}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,var(--glow),transparent 60%) var(--bg);background-attachment:fixed;color:var(--text);font-family:'Noto Sans Sinhala',system-ui,sans-serif;line-height:1.7}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 12px 0;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px}
+.brand svg{width:38px;height:38px;flex:none}
+.logo{font-family:Orbitron,sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.08em;background:linear-gradient(90deg,var(--cy),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag0{font-size:.7rem;color:var(--sub);letter-spacing:.12em;text-align:center}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:6px}
+@media(min-width:560px){nav{justify-content:center}}
+nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--sub);font-size:.9rem;font-weight:600;font-family:inherit;padding:10px 13px;cursor:pointer}
+nav button.on{color:var(--cy);border-color:var(--cy)}
+main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:1.08rem}
+.hero{text-align:center;padding:26px 16px}
+.hero .big{font-family:Orbitron,sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:.06em;background:linear-gradient(90deg,var(--cy),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.chips{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.chip{border:1px solid;border-radius:30px;background:none;font-size:.9rem;font-weight:600;font-family:inherit;padding:6px 18px;cursor:pointer}
+.chip.s{color:var(--cy);border-color:var(--cy)}.chip.g{color:var(--pu);border-color:var(--pu)}
+.meta{color:var(--sub);font-size:.8rem;margin-bottom:8px}
+.body{white-space:pre-wrap;word-wrap:break-word}
+.tg{display:inline-block;border-radius:20px;padding:0 10px;font-size:.72rem;margin-left:6px;border:1px solid}
+.tg.science{color:var(--cy);border-color:var(--cy)}.tg.gaming{color:var(--pu);border-color:var(--pu)}.tg.general{color:var(--sub);border-color:var(--line)}
+.pv{display:flex;gap:12px;align-items:flex-start}
+.th{flex:none;width:92px;height:92px;border-radius:10px;object-fit:cover;background:var(--bg);cursor:pointer}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{background:none;border:0;color:var(--cy);font-size:.85rem;font-weight:600;font-family:inherit;padding:0;margin-top:6px;cursor:pointer}
+.full{width:100%;border-radius:10px;margin:4px 0 8px;display:block}
+.vid,.lnk{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.play{flex:none;width:56px;height:40px;border-radius:10px;background:#e62117;color:#fff;display:flex;align-items:center;justify-content:center}
+.lnk{padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.lnk .i{flex:none;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff}
+.lnk small{display:block;color:var(--sub);font-size:.72rem}
+.fb{background:#1877f2}.yt{background:#e62117}
+.empty{text-align:center;color:var(--sub);padding:30px 0}
+.slogan{font-family:Orbitron,sans-serif;color:var(--cy);letter-spacing:.05em;margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#a855ff"/></linearGradient></defs><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="url(#g)" stroke-width="2.5"/><ellipse cx="20" cy="20" rx="12" ry="5" fill="none" stroke="url(#g)" stroke-width="1.8" transform="rotate(-30 20 20)"/><circle cx="20" cy="20" r="3.5" fill="url(#g)"/></svg>
+<div class="logo">DEEP DIVE NEXUS</div>
+</div>
+<div class="tag0">EXPLORE BEYOND THE SURFACE</div>
+<nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<script>
+const TABS=[["home","Home 🏠"],["science","Science 🔬"],["gaming","Gaming 🎮"],["videos","Videos ▶️"],["about","About ℹ️"]];
+const CATS={science:"Science",gaming:"Gaming",general:"General"};
+const LINKS=[
+["f","Deep Dive Gaming","Facebook","https://www.facebook.com/DeepDiveGamingwithLakshan"],
+["y","Deep Dive Gaming","YouTube","https://youtube.com/@deepdivegamingmls?si=IpLOxt8kDsedWOHZ"],
+["y","Deep Dive Gaming Walkthroughs","YouTube","https://youtube.com/@deepdivegamingwithlakshan"],
+["f","Science with Lakshan","Facebook","https://www.facebook.com/share/18zuEHUvdy/?mibextid=wwXIfr"],
+["y","Science with Lakshan","YouTube","https://youtube.com/@lakshanmlsgunawardhana"]];
+let tab=(location.hash||"#home").slice(1),posts=[],videos=[],loaded=false;
+if(!TABS.some(t=>t[0]===tab))tab="home";
+
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fmt(ts){try{return new Date(ts).toLocaleString("si-LK",{dateStyle:"medium",timeStyle:"short"})}catch(e){return ""}}
+function safeUrl(u){u=(u||"").trim();return /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u)?u:null}
+function go(k){tab=k;location.hash=k;render();window.scrollTo(0,0)}
+window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(TABS.some(t=>t[0]===k)&&k!==tab){tab=k;render()}});
+
+function renderNav(){
+  const n=document.getElementById("nav");n.textContent="";
+  TABS.forEach(([k,l])=>{const b=el("button",k===tab?"on":"",l);b.onclick=()=>go(k);n.appendChild(b)});
+}
+
+function postCard(p){
+  const c=el("div","card");
+  if(p.title)c.appendChild(el("h3",null,p.title));
+  const cat=CATS[p.category]?p.category:"general";
+  const m=el("div","meta",fmt(p.date));m.appendChild(el("span","tg "+cat,CATS[cat]));c.appendChild(m);
+  const txt=p.text||"";
+  const long=txt.length>160||txt.split("\n").length>3;
+  const body=el("div","body clamp",txt);
+  const hasImg=typeof p.image==="string"&&/^\/uploads\/[\w.\-]+$/.test(p.image);
+  let th=null,full=null;
+  if(hasImg){
+    th=el("img","th");th.alt="";th.loading="lazy";
+    th.onerror=()=>{th.onerror=null;th.src=p.image};
+    th.src="/.netlify/images?url="+encodeURIComponent(p.image)+"&w=240&h=240&fit=cover";
+    full=el("img","full");full.src=p.image;full.alt="";full.loading="lazy";full.style.display="none";
+  }
+  const btn=el("button","more","See more…");
+  let open=false;
+  const tog=()=>{open=!open;body.classList.toggle("clamp",!open);btn.textContent=open?"See less":"See more…";if(th)th.style.display=open?"none":"";if(full)full.style.display=open?"block":"none"};
+  btn.onclick=tog;if(th)th.onclick=tog;
+  if(full)c.appendChild(full);
+  const row=el("div","pv");
+  if(th)row.appendChild(th);
+  const col=el("div");col.style.flex="1";col.style.minWidth="0";col.appendChild(body);
+  row.appendChild(col);c.appendChild(row);
+  if(long||hasImg)c.appendChild(btn);
+  return c;
+}
+
+function renderPosts(m,filter){
+  if(!filter){
+    const h=el("div","card hero");
+    h.appendChild(el("div","big","DEEP DIVE NEXUS"));
+    h.appendChild(el("div","meta","Explore Beyond the Surface."));
+    h.appendChild(el("div",null,"විද්‍යාව සහ ගේමින් ලෝකය ගැන ගැඹුරින් 🚀"));
+    const ch=el("div","chips");
+    const s=el("button","chip s","🔬 Science");s.onclick=()=>go("science");
+    const g=el("button","chip g","🎮 Gaming");g.onclick=()=>go("gaming");
+    ch.appendChild(s);ch.appendChild(g);h.appendChild(ch);m.appendChild(h);
+  }
+  const list=posts.filter(p=>!filter||p.category===filter);
+  if(!loaded)m.appendChild(el("div","empty","Loading..."));
+  else if(!list.length)m.appendChild(el("div","empty","තවම ලිපි නැහැ. No posts yet."));
+  list.forEach(p=>m.appendChild(postCard(p)));
+}
+
+function renderVideos(m){
+  if(!loaded)m.appendChild(el("div","empty","Loading..."));
+  else if(!videos.length)m.appendChild(el("div","empty","තවම videos නැහැ. No videos yet."));
+  videos.forEach(v=>{
+    const c=el("div","card");
+    const a=el("a","vid");a.href=safeUrl(v.url)||"#";a.target="_blank";a.rel="noopener";
+    a.appendChild(el("div","play","▶"));
+    const t=el("div");t.appendChild(el("div",null,v.title));t.appendChild(el("div","meta",fmt(v.date)));
+    a.appendChild(t);c.appendChild(a);m.appendChild(c);
+  });
+}
+
+function renderAbout(m){
+  const c=el("div","card");
+  c.appendChild(el("h3",null,"About DEEP DIVE NEXUS"));
+  c.appendChild(el("p","body","DEEP DIVE NEXUS is a platform dedicated to exploring the worlds of Science and Gaming. Our goal is to share knowledge, information, discoveries, gaming news, history, and in-depth articles in an engaging and accessible way."));
+  c.appendChild(el("p","body","Founded by Lakshan Gunawardhana, a B.Ed (Science) qualified Government School Science Teacher, Science Educator, and Gaming Content Creator, DEEP DIVE NEXUS brings together two different worlds under one platform."));
+  c.appendChild(el("div","slogan","Explore Beyond the Surface."));
+  c.appendChild(el("div","meta","Main Categories: Science | Gaming"));
+  m.appendChild(c);
+  const l=el("div","card");l.appendChild(el("h3",null,"🔗 Our Channels"));
+  LINKS.forEach(([t,n,p,u])=>{
+    const a=el("a","lnk");a.href=u;a.target="_blank";a.rel="noopener";
+    a.appendChild(el("div","i "+(t==="f"?"fb":"yt"),t==="f"?"f":"▶"));
+    const d=el("div",null,n);d.appendChild(el("small",null,p));a.appendChild(d);l.appendChild(a);
+  });
+  m.appendChild(l);
+  const e=el("div","card");e.appendChild(el("h3",null,"✉️ Contact"));
+  const a=el("a",null,"lakshangunawardhanaml@gmail.com");a.href="mailto:lakshangunawardhanaml@gmail.com";a.style.color="var(--cy)";
+  e.appendChild(a);m.appendChild(e);
+}
+
+function render(){
+  renderNav();
+  const m=document.getElementById("main");m.textContent="";
+  if(tab==="home")renderPosts(m,null);
+  else if(tab==="science")renderPosts(m,"science");
+  else if(tab==="gaming")renderPosts(m,"gaming");
+  else if(tab==="videos")renderVideos(m);
+  else renderAbout(m);
+}
+
+render();
+fetch("/data.json").then(r=>r.json()).then(d=>{posts=d.posts||[];videos=d.videos||[];loaded=true;render()}).catch(()=>{loaded=true;render()});
+</script>
+</body>
+</html>
