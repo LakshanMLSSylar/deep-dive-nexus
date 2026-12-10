@@ -1,87 +1,32 @@
+// Build the JSON data consumed by the DEEP DIVE NEXUS public website.
+const fs = require("fs");
+const path = require("path");
 
-const fs = require('fs');
-const path = require('path');
-const YAML = require('yaml');
-
-const root = __dirname;
-const output = [];
-const categories = ['science', 'gaming'];
-
-function shortHash(value) {
-  let hash = 2166136261;
-  for (const char of String(value)) {
-    hash ^= char.codePointAt(0);
-    hash = Math.imul(hash, 16777619);
-  }
-  return (hash >>> 0).toString(36);
+function read(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter(file => file.endsWith(".json"))
+    .map(file => {
+      try {
+        const item = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+        item.id = file.replace(/\.json$/i, "");
+        return item;
+      } catch (error) {
+        console.warn("Skipping invalid JSON:", file, error.message);
+        return null;
+      }
+    })
+    .filter(Boolean)
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
-for (const category of categories) {
-  const dir = path.join(root, 'articles', category);
-  if (!fs.existsSync(dir)) continue;
-
-  const files = fs.readdirSync(dir)
-    .filter(name => name.toLowerCase().endsWith('.md'));
-
-  for (const file of files) {
-    const fullPath = path.join(dir, file);
-    const source = fs.readFileSync(fullPath, 'utf8')
-      .replace(/^\uFEFF/, '');
-
-    const match = source.match(
-      /^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)([\s\S]*)$/
-    );
-
-    if (!match) {
-      console.warn(`Skipping ${category}/${file}: missing YAML frontmatter`);
-      continue;
-    }
-
-    let metadata;
-
-    try {
-      metadata = YAML.parse(match[1]) || {};
-    } catch (error) {
-      console.warn(`Skipping ${category}/${file}: invalid YAML (${error.message})`);
-      continue;
-    }
-
-    const base = file
-      .replace(/\.md$/i, '')
-      .replace(/^\d{4}-\d{2}-\d{2}-/, '');
-
-    const title = String(metadata.title || base || 'Untitled article');
-
-    const date = metadata.date instanceof Date
-      ? metadata.date.toISOString().slice(0, 10)
-      : String(metadata.date || '');
-
-    const slug = base ||
-      `${category}-${date || 'undated'}-${shortHash(title)}`;
-
-    const excerpt = String(metadata.excerpt || '');
-    const body = metadata.body || match[2] || excerpt;
-
-    output.push({
-      slug,
-      category,
-      title,
-      date,
-      excerpt,
-      cover: String(metadata.cover || ''),
-      body: String(body).trim()
-    });
-  }
-}
-
-output.sort((a, b) =>
-  (b.date || '').localeCompare(a.date || '') ||
-  a.title.localeCompare(b.title)
-);
-
+fs.mkdirSync("public", { recursive: true });
 fs.writeFileSync(
-  path.join(root, 'articles.json'),
-  JSON.stringify(output, null, 2) + '\n'
+  "public/data.json",
+  JSON.stringify({
+    posts: read("content/posts"),
+    videos: read("content/videos")
+  }, null, 2)
 );
 
-console.log(`Generated articles.json with ${output.length} article(s).`);
+console.log("DEEP DIVE NEXUS data.json generated.");
