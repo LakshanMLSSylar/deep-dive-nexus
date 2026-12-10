@@ -1,0 +1,38 @@
+backend:
+  name: github
+  repo: LakshanMLSSylar/deep-dive-nexus
+  branch: new-site
+media_folder: public/uploads
+public_folder: /uploads
+collections:
+  - name: posts
+    label: "ලිපි (Posts)"
+    folder: content/posts
+    create: true
+    extension: json
+    format: json
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    fields:
+      - {label: "Title", name: title, widget: string}
+      - {label: "Date", name: date, widget: datetime}
+      - label: "Category"
+        name: category
+        widget: select
+        default: general
+        options:
+          - {label: Science, value: science}
+          - {label: Gaming, value: gaming}
+          - {label: General, value: general}
+      - {label: "Image", name: image, widget: image, required: false}
+      - {label: "Text", name: text, widget: text}
+  - name: videos
+    label: "Videos (YouTube)"
+    folder: content/videos
+    create: true
+    extension: json
+    format: json
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    fields:
+      - {label: "Title", name: title, widget: string}
+      - {label: "YouTube link", name: url, widget: string}
+      - {label: "Date", name: date, widget: datetime}
