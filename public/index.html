@@ -13,6 +13,15 @@
 body{margin:0;background:radial-gradient(ellipse at top,var(--glow),transparent 60%) var(--bg);background-attachment:fixed;color:var(--text);font-family:'Noto Sans Sinhala',system-ui,sans-serif;line-height:1.7}
 header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 12px 0;position:sticky;top:0;z-index:5}
 .brand{display:flex;align-items:center;justify-content:center;gap:10px}
+.brand{position:relative}
+.search-toggle{position:absolute;right:0;top:50%;transform:translateY(-50%);border:1px solid var(--line);background:transparent;color:var(--cy);border-radius:10px;width:40px;height:40px;font-size:1.15rem;cursor:pointer}
+.search-panel{max-width:660px;margin:10px auto 8px;padding:0 2px}
+.search-panel[hidden]{display:none}
+.search-form{display:flex;gap:8px}
+.search-input{min-width:0;flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);font:inherit}
+.search-submit,.search-close{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--cy);font:inherit;font-weight:600;cursor:pointer}
+.search-result-label{color:var(--sub);font-size:.85rem;margin:4px 2px 12px}
+@media(max-width:420px){.logo{font-size:.92rem}.search-toggle{width:36px;height:36px}.brand{padding:0 38px}}
 .brand svg{width:38px;height:38px;flex:none}
 .logo{font-family:Orbitron,sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.08em;background:linear-gradient(90deg,var(--cy),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent}
 .tag0{font-size:.7rem;color:var(--sub);letter-spacing:.12em;text-align:center}
@@ -52,9 +61,17 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 <div class="brand">
 <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#a855ff"/></linearGradient></defs><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="url(#g)" stroke-width="2.5"/><ellipse cx="20" cy="20" rx="12" ry="5" fill="none" stroke="url(#g)" stroke-width="1.8" transform="rotate(-30 20 20)"/><circle cx="20" cy="20" r="3.5" fill="url(#g)"/></svg>
 <div class="logo">DEEP DIVE NEXUS</div>
+<button class="search-toggle" id="searchToggle" type="button" aria-label="Open search" title="Search">⌕</button>
 </div>
 <div class="tag0">EXPLORE BEYOND THE SURFACE</div>
 <nav id="nav"></nav>
+<div class="search-panel" id="searchPanel" hidden>
+<form class="search-form" id="searchForm" role="search">
+<input class="search-input" id="searchInput" type="search" placeholder="Search articles and videos..." aria-label="Search articles and videos">
+<button class="search-submit" type="submit">Search</button>
+<button class="search-close" id="searchClose" type="button" aria-label="Close search">×</button>
+</form>
+</div>
 </header>
 <main id="main"></main>
 <script>
@@ -66,7 +83,7 @@ const LINKS=[
 ["y","Deep Dive Gaming Walkthroughs","YouTube","https://youtube.com/@deepdivegamingwithlakshan"],
 ["f","Science with Lakshan","Facebook","https://www.facebook.com/share/18zuEHUvdy/?mibextid=wwXIfr"],
 ["y","Science with Lakshan","YouTube","https://youtube.com/@lakshanmlsgunawardhana"]];
-let tab=(location.hash||"#home").slice(1),posts=[],videos=[],loaded=false;
+let tab=(location.hash||"#home").slice(1),posts=[],videos=[],loaded=false,searchMode=false;
 if(!TABS.some(t=>t[0]===tab))tab="home";
 
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -126,6 +143,24 @@ function renderPosts(m,filter){
   list.forEach(p=>m.appendChild(postCard(p)));
 }
 
+function renderSearch(m){
+  const input=document.getElementById("searchInput");
+  const raw=input.value.trim(),q=raw.toLocaleLowerCase();
+  if(!q){m.appendChild(el("div","empty","Search articles and videos by title or content."));return}
+  const matchedPosts=posts.filter(p=>[p.title,p.text,p.category].some(v=>String(v||"").toLocaleLowerCase().includes(q)));
+  const matchedVideos=videos.filter(v=>[v.title,v.url].some(x=>String(x||"").toLocaleLowerCase().includes(q)));
+  m.appendChild(el("div","search-result-label","Search results for “"+raw+"”"));
+  if(!matchedPosts.length&&!matchedVideos.length){m.appendChild(el("div","empty","No matching articles or videos found."));return}
+  matchedPosts.forEach(p=>m.appendChild(postCard(p)));
+  matchedVideos.forEach(v=>{
+    const c=el("div","card");
+    const a=el("a","vid");a.href=safeUrl(v.url)||"#";a.target="_blank";a.rel="noopener";
+    a.appendChild(el("div","play","▶"));
+    const t=el("div");t.appendChild(el("div",null,v.title));t.appendChild(el("div","meta",fmt(v.date)));
+    a.appendChild(t);c.appendChild(a);m.appendChild(c);
+  });
+}
+
 function renderVideos(m){
   if(!loaded)m.appendChild(el("div","empty","Loading..."));
   else if(!videos.length)m.appendChild(el("div","empty","තවම videos නැහැ. No videos yet."));
@@ -161,13 +196,23 @@ function renderAbout(m){
 function render(){
   renderNav();
   const m=document.getElementById("main");m.textContent="";
-  if(tab==="home")renderPosts(m,null);
+  if(searchMode)renderSearch(m);
+  else if(tab==="home")renderPosts(m,null);
   else if(tab==="science")renderPosts(m,"science");
   else if(tab==="gaming")renderPosts(m,"gaming");
   else if(tab==="videos")renderVideos(m);
   else renderAbout(m);
 }
 
+document.getElementById("searchToggle").addEventListener("click",()=>{
+  const panel=document.getElementById("searchPanel");panel.hidden=!panel.hidden;
+  if(!panel.hidden)document.getElementById("searchInput").focus();
+});
+document.getElementById("searchClose").addEventListener("click",()=>{
+  document.getElementById("searchPanel").hidden=true;document.getElementById("searchInput").value="";
+  searchMode=false;render();
+});
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();searchMode=true;render();});
 render();
 fetch("/data.json").then(r=>r.json()).then(d=>{posts=d.posts||[];videos=d.videos||[];loaded=true;render()}).catch(()=>{loaded=true;render()});
 </script>
