@@ -123,7 +123,7 @@ fs.writeFileSync("public/index.html", homeTemplate);
 fs.writeFileSync("public/sitemap.xml", makeSitemap(posts));
 fs.writeFileSync(
   "public/robots.txt",
-  "User-agent: *\\nAllow: /\\nDisallow: /admin/\\n\\nSitemap: " + SITE_URL + "/sitemap.xml\\n"
+  "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n"
 );
 
 console.log(`DEEP DIVE NEXUS data.json generated; ${posts.length} shareable article pages and sitemap entries created.`);
