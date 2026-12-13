@@ -93,6 +93,8 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 .fb{background:#1877f2}.yt{background:#e62117}
 .empty{text-align:center;color:var(--sub);padding:30px 0}
 .slogan{font-family:Orbitron,sans-serif;color:var(--cy);letter-spacing:.05em;margin:12px 0}
+
+.article-page{padding:18px 16px}.article-page h1{font-size:1.35rem;line-height:1.5;margin:0 0 8px}.article-page .article-image{width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px;margin:10px 0 16px}.article-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}.article-share{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}.article-share button{border:1px solid var(--line);border-radius:10px;padding:9px 14px;background:var(--card);color:var(--cy);font:inherit;font-weight:600;cursor:pointer}.article-back{background:none;border:0;color:var(--cy);font:inherit;cursor:pointer;padding:8px 0;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -113,6 +115,7 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 </div>
 </header>
 <main id="main"></main>
+<script>window.NEXUS_ARTICLE_ID=null;</script>
 <script>
 const TABS=[["home","Home 🏠"],["science","Science 🔬"],["gaming","Gaming 🎮"],["videos","Videos ▶️"],["about","About ℹ️"]];
 const CATS={science:"Science",gaming:"Gaming",general:"General"};
@@ -162,6 +165,7 @@ function postCard(p){
   const col=el("div");col.style.flex="1";col.style.minWidth="0";col.appendChild(body);
   row.appendChild(col);c.appendChild(row);
   if(long||hasImg)c.appendChild(btn);
+  const read=el("button","more","Read full article →");read.onclick=()=>{if(p.id)location.href="/article/"+encodeURIComponent(p.id)+"/"};c.appendChild(read);
   return c;
 }
 
@@ -272,6 +276,26 @@ function renderVideos(m){
   m.appendChild(list);
 }
 
+function renderArticle(m){
+  const id=window.NEXUS_ARTICLE_ID;
+  if(!loaded){m.appendChild(el("div","empty","Loading article..."));return}
+  const p=posts.find(item=>item.id===id);
+  if(!p){m.appendChild(el("div","card", "Article not found."));const back=el("button","article-back","← Back to DEEP DIVE NEXUS");back.onclick=()=>location.href="/";m.appendChild(back);return}
+  const back=el("button","article-back","← Back to DEEP DIVE NEXUS");back.onclick=()=>location.href="/";m.appendChild(back);
+  const c=el("article","card article-page");
+  c.appendChild(el("h1",null,p.title||"DEEP DIVE NEXUS"));
+  const cat=CATS[p.category]?p.category:"general";
+  const meta=el("div","meta",fmt(p.date));meta.appendChild(el("span","tg "+cat,CATS[cat]));c.appendChild(meta);
+  if(typeof p.image==="string"&&/^\/uploads\/[\w.\-]+$/.test(p.image)){const img=el("img","article-image");img.src=p.image;img.alt=p.title||"";img.loading="lazy";c.appendChild(img)}
+  c.appendChild(el("div","article-content",p.text||""));
+  const actions=el("div","article-share");
+  const copy=el("button",null,"Copy Article Link");
+  copy.onclick=async()=>{const url=location.href;try{await navigator.clipboard.writeText(url);copy.textContent="Link Copied!";}catch(e){const field=document.createElement("textarea");field.value=url;document.body.appendChild(field);field.select();document.execCommand("copy");field.remove();copy.textContent="Link Copied!";}};
+  const share=el("button",null,"Share Article");
+  share.onclick=async()=>{const data={title:p.title||"DEEP DIVE NEXUS",text:p.title||"Read this article",url:location.href};if(navigator.share){try{await navigator.share(data)}catch(e){}}else copy.click()};
+  actions.appendChild(copy);actions.appendChild(share);c.appendChild(actions);m.appendChild(c);
+}
+
 function renderAbout(m){
   const c=el("div","card");
   c.appendChild(el("h3",null,"About DEEP DIVE NEXUS"));
@@ -295,7 +319,8 @@ function renderAbout(m){
 function render(){
   renderNav();
   const m=document.getElementById("main");m.textContent="";
-  if(searchMode)renderSearch(m);
+  if(window.NEXUS_ARTICLE_ID)renderArticle(m);
+  else if(searchMode)renderSearch(m);
   else if(tab==="home")renderHome(m);
   else if(tab==="science")renderPosts(m,"science");
   else if(tab==="gaming")renderPosts(m,"gaming");
