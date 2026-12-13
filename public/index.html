@@ -107,6 +107,7 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 .empty{text-align:center;color:var(--sub);padding:30px 0}
 .slogan{font-family:Orbitron,sans-serif;color:var(--cy);letter-spacing:.05em;margin:12px 0}
 
+.related-section{margin:24px 0 4px;padding-top:18px;border-top:1px solid var(--line)}.related-section h2{font-size:1.08rem;margin:0 0 12px}.related-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.related-card{display:block;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);text-decoration:none}.related-card:focus-visible{outline:2px solid var(--cy);outline-offset:3px}.related-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--card)}.related-card-body{padding:10px}.related-card h3{font-size:.88rem;line-height:1.5;margin:0 0 5px}.related-card .meta{margin:0;font-size:.72rem}@media(max-width:380px){.related-list{grid-template-columns:1fr}}
 .article-page{padding:18px 16px}.article-page h1{font-size:1.35rem;line-height:1.5;margin:0 0 8px}.article-page .article-image{width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px;margin:10px 0 16px}.article-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}.article-share{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}.article-share button{border:1px solid var(--line);border-radius:10px;padding:9px 14px;background:var(--card);color:var(--cy);font:inherit;font-weight:600;cursor:pointer}.article-back{background:none;border:0;color:var(--cy);font:inherit;cursor:pointer;padding:8px 0;margin-bottom:8px}
 </style>
 </head>
@@ -289,6 +290,35 @@ function renderVideos(m){
   m.appendChild(list);
 }
 
+
+function relatedTokens(value){
+  const ignored=new Set(["the","and","for","with","from","that","this","about","into","their","එක","ඒක","මේ","කියලා","කියන","වගේ","සහ","හා","නම්","වෙයි","වන්නේ","කොහොමද"]);
+  return new Set(String(value||"").toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2&&!ignored.has(w)));
+}
+function renderRelatedArticles(container,current){
+  const currentCategory=CATS[current.category]?current.category:"general";
+  const sourceTokens=relatedTokens((current.title||"")+" "+(current.text||""));
+  const candidates=posts.filter(p=>p.id!==current.id&&(CATS[p.category]?p.category:"general")===currentCategory).map(p=>{
+    const titleTokens=relatedTokens(p.title||"");
+    const bodyTokens=relatedTokens(p.text||"");
+    let score=0;
+    titleTokens.forEach(token=>{if(sourceTokens.has(token))score+=3});
+    bodyTokens.forEach(token=>{if(sourceTokens.has(token))score+=0.15});
+    return {post:p,score};
+  }).sort((a,b)=>b.score-a.score||new Date(b.post.date)-new Date(a.post.date)).slice(0,3);
+  if(!candidates.length)return;
+  const section=el("section","related-section");
+  section.appendChild(el("h2",null,"Related Articles"));
+  const list=el("div","related-list");
+  candidates.forEach(({post})=>{
+    const a=el("a","related-card");a.href="/article/"+encodeURIComponent(post.id)+"/";
+    if(typeof post.image==="string"&&/^\/uploads\/[\w.\-]+$/.test(post.image)){const img=el("img");img.src=post.image;img.alt=post.title||"";img.loading="lazy";a.appendChild(img)}
+    const body=el("div","related-card-body");body.appendChild(el("h3",null,post.title||"DEEP DIVE NEXUS"));
+    body.appendChild(el("div","meta",fmt(post.date)));a.appendChild(body);list.appendChild(a);
+  });
+  section.appendChild(list);container.appendChild(section);
+}
+
 function renderArticle(m){
   const id=window.NEXUS_ARTICLE_ID;
   if(!loaded){m.appendChild(el("div","empty","Loading article..."));return}
@@ -301,6 +331,7 @@ function renderArticle(m){
   const meta=el("div","meta",fmt(p.date));meta.appendChild(el("span","tg "+cat,CATS[cat]));c.appendChild(meta);
   if(typeof p.image==="string"&&/^\/uploads\/[\w.\-]+$/.test(p.image)){const img=el("img","article-image");img.src=p.image;img.alt=p.title||"";img.loading="lazy";c.appendChild(img)}
   c.appendChild(el("div","article-content",p.text||""));
+  renderRelatedArticles(c,p);
   const actions=el("div","article-share");
   const copy=el("button",null,"Copy Article Link");
   copy.onclick=async()=>{const url=location.href;try{await navigator.clipboard.writeText(url);copy.textContent="Link Copied!";}catch(e){const field=document.createElement("textarea");field.value=url;document.body.appendChild(field);field.select();document.execCommand("copy");field.remove();copy.textContent="Link Copied!";}};
