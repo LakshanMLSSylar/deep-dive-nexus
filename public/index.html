@@ -85,7 +85,7 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 .video-info h3{margin:0 0 4px;font-size:1rem;line-height:1.5}
 .video-featured{border-color:var(--cy);box-shadow:0 0 18px var(--glow)}
 .video-section-title{font-size:1.05rem;margin:18px 2px 10px}
-.video-list{display:grid;gap:12px}
+.video-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.video-list .video-info{padding:9px 10px 11px}.video-list .video-info h3{font-size:.88rem}.video-list .video-play-overlay{width:48px;height:34px}@media(max-width:380px){.video-list{grid-template-columns:1fr}}
 .play{flex:none;width:56px;height:40px;border-radius:10px;background:#e62117;color:#fff;display:flex;align-items:center;justify-content:center}
 .lnk{padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px}
 .lnk .i{flex:none;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff}
@@ -267,13 +267,9 @@ function renderVideos(m){
   if(!loaded){m.appendChild(el("div","empty","Loading..."));return}
   if(!videos.length){m.appendChild(el("div","empty","තවම videos නැහැ. No videos yet."));return}
   const ordered=videos.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
-  m.appendChild(el("h2","video-section-title","Featured Video"));
-  m.appendChild(videoCard(ordered[0],true));
-  if(ordered.length>1){
-    m.appendChild(el("h2","video-section-title","Latest Videos"));
-    const list=el("div","video-list");ordered.slice(1).forEach(v=>list.appendChild(videoCard(v)));
-    m.appendChild(list);
-  }
+  const list=el("div","video-list");
+  ordered.forEach(v=>list.appendChild(videoCard(v)));
+  m.appendChild(list);
 }
 
 function renderAbout(m){
