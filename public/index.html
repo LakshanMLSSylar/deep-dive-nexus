@@ -165,6 +165,7 @@ function postCard(p){
   const col=el("div");col.style.flex="1";col.style.minWidth="0";col.appendChild(body);
   row.appendChild(col);c.appendChild(row);
   if(long||hasImg)c.appendChild(btn);
+  const read=el("button","more","Read full article →");read.onclick=()=>{if(p.id)location.href="/article/"+encodeURIComponent(p.id)+"/"};c.appendChild(read);
   return c;
 }
 
@@ -318,12 +319,12 @@ function renderAbout(m){
 function render(){
   renderNav();
   const m=document.getElementById("main");m.textContent="";
-  if(searchMode)renderSearch(m);
+  if(window.NEXUS_ARTICLE_ID)renderArticle(m);
+  else if(searchMode)renderSearch(m);
   else if(tab==="home")renderHome(m);
   else if(tab==="science")renderPosts(m,"science");
   else if(tab==="gaming")renderPosts(m,"gaming");
   else if(tab==="videos")renderVideos(m);
-  else if(window.NEXUS_ARTICLE_ID)renderArticle(m);
   else renderAbout(m);
 }
 
