@@ -47,6 +47,16 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 .more{background:none;border:0;color:var(--cy);font-size:.85rem;font-weight:600;font-family:inherit;padding:0;margin-top:6px;cursor:pointer}
 .full{width:100%;border-radius:10px;margin:4px 0 8px;display:block}
 .vid,.lnk{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.video-card{overflow:hidden;padding:0}
+.video-thumb-link{display:block;position:relative;aspect-ratio:16/9;background:var(--bg);overflow:hidden}
+.video-thumb{display:block;width:100%;height:100%;object-fit:cover}
+.video-thumb-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#101a31,#25133d);color:var(--cy);font-size:2.5rem}
+.video-play-overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:44px;border-radius:12px;background:#e62117;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.25rem;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.video-info{padding:12px 14px 14px}
+.video-info h3{margin:0 0 4px;font-size:1rem;line-height:1.5}
+.video-featured{border-color:var(--cy);box-shadow:0 0 18px var(--glow)}
+.video-section-title{font-size:1.05rem;margin:18px 2px 10px}
+.video-list{display:grid;gap:12px}
 .play{flex:none;width:56px;height:40px;border-radius:10px;background:#e62117;color:#fff;display:flex;align-items:center;justify-content:center}
 .lnk{padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px}
 .lnk .i{flex:none;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff}
@@ -152,25 +162,47 @@ function renderSearch(m){
   m.appendChild(el("div","search-result-label","Search results for “"+raw+"”"));
   if(!matchedPosts.length&&!matchedVideos.length){m.appendChild(el("div","empty","No matching articles or videos found."));return}
   matchedPosts.forEach(p=>m.appendChild(postCard(p)));
-  matchedVideos.forEach(v=>{
-    const c=el("div","card");
-    const a=el("a","vid");a.href=safeUrl(v.url)||"#";a.target="_blank";a.rel="noopener";
-    a.appendChild(el("div","play","▶"));
-    const t=el("div");t.appendChild(el("div",null,v.title));t.appendChild(el("div","meta",fmt(v.date)));
-    a.appendChild(t);c.appendChild(a);m.appendChild(c);
-  });
+  matchedVideos.forEach(v=>m.appendChild(videoCard(v)));
 }
 
+function youtubeId(link){
+  const safe=safeUrl(link);if(!safe)return null;
+  try{
+    const u=new URL(safe),host=u.hostname.replace(/^www\\./,"").replace(/^m\\./,"");
+    if(host==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||null;
+    if(host==="youtube.com"){
+      const v=u.searchParams.get("v");if(v)return v;
+      const parts=u.pathname.split("/").filter(Boolean);
+      if(["shorts","embed","live"].includes(parts[0])&&parts[1])return parts[1];
+    }
+  }catch(e){}
+  return null;
+}
+function videoCard(v,featured=false){
+  const c=el("div","card video-card"+(featured?" video-featured":""));
+  const url=safeUrl(v.url),id=youtubeId(v.url);
+  const a=el("a","video-thumb-link");a.href=url||"#";a.target="_blank";a.rel="noopener";a.setAttribute("aria-label","Watch "+(v.title||"YouTube video"));
+  if(id){
+    const img=el("img","video-thumb");img.alt=v.title||"YouTube video thumbnail";img.loading="lazy";
+    img.src="https://i.ytimg.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg";
+    img.onerror=()=>{img.onerror=null;a.replaceChild(el("div","video-thumb-fallback","▶"),img)};
+    a.appendChild(img);
+  }else a.appendChild(el("div","video-thumb-fallback","▶"));
+  a.appendChild(el("span","video-play-overlay","▶"));c.appendChild(a);
+  const info=el("div","video-info");if(v.title)info.appendChild(el("h3",null,v.title));
+  info.appendChild(el("div","meta",fmt(v.date)));c.appendChild(info);return c;
+}
 function renderVideos(m){
-  if(!loaded)m.appendChild(el("div","empty","Loading..."));
-  else if(!videos.length)m.appendChild(el("div","empty","තවම videos නැහැ. No videos yet."));
-  videos.forEach(v=>{
-    const c=el("div","card");
-    const a=el("a","vid");a.href=safeUrl(v.url)||"#";a.target="_blank";a.rel="noopener";
-    a.appendChild(el("div","play","▶"));
-    const t=el("div");t.appendChild(el("div",null,v.title));t.appendChild(el("div","meta",fmt(v.date)));
-    a.appendChild(t);c.appendChild(a);m.appendChild(c);
-  });
+  if(!loaded){m.appendChild(el("div","empty","Loading..."));return}
+  if(!videos.length){m.appendChild(el("div","empty","තවම videos නැහැ. No videos yet."));return}
+  const ordered=videos.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+  m.appendChild(el("h2","video-section-title","Featured Video"));
+  m.appendChild(videoCard(ordered[0],true));
+  if(ordered.length>1){
+    m.appendChild(el("h2","video-section-title","Latest Videos"));
+    const list=el("div","video-list");ordered.slice(1).forEach(v=>list.appendChild(videoCard(v)));
+    m.appendChild(list);
+  }
 }
 
 function renderAbout(m){
