@@ -159,26 +159,18 @@ function postCard(p){
   const cat=CATS[p.category]?p.category:"general";
   const m=el("div","meta",fmt(p.date));m.appendChild(el("span","tg "+cat,CATS[cat]));c.appendChild(m);
   const txt=p.text||"";
-  const long=txt.length>160||txt.split("\n").length>3;
   const body=el("div","body clamp",txt);
   const hasImg=typeof p.image==="string"&&/^\/uploads\/[\w.\-]+$/.test(p.image);
-  let th=null,full=null;
+  let th=null;
   if(hasImg){
     th=el("img","th");th.alt="";th.loading="lazy";
     th.onerror=()=>{th.onerror=null;th.src=p.image};
     th.src="/.netlify/images?url="+encodeURIComponent(p.image)+"&w=240&h=240&fit=cover";
-    full=el("img","full");full.src=p.image;full.alt="";full.loading="lazy";full.style.display="none";
   }
-  const btn=el("button","more","See more…");
-  let open=false;
-  const tog=()=>{open=!open;body.classList.toggle("clamp",!open);btn.textContent=open?"See less":"See more…";if(th)th.style.display=open?"none":"";if(full)full.style.display=open?"block":"none"};
-  btn.onclick=tog;if(th)th.onclick=tog;
-  if(full)c.appendChild(full);
   const row=el("div","pv");
   if(th)row.appendChild(th);
   const col=el("div");col.style.flex="1";col.style.minWidth="0";col.appendChild(body);
   row.appendChild(col);c.appendChild(row);
-  if(long||hasImg)c.appendChild(btn);
   const read=el("button","more","Read full article →");read.onclick=()=>{if(p.id)location.href="/article/"+encodeURIComponent(p.id)+"/"};c.appendChild(read);
   return c;
 }
