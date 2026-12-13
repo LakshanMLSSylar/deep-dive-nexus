@@ -189,12 +189,12 @@ function renderHome(m){
   const sortedPosts=posts.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
   const sortedVideos=videos.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
 
-  const featured=homeSection(m,"Latest Article",()=>go(sortedPosts[0]&&sortedPosts[0].category==="science"?"science":"gaming"),"Browse articles →");
+  const featured=homeSection(m,"Latest Article");
   if(sortedPosts.length){
     const card=postCard(sortedPosts[0]);card.classList.add("home-featured");featured.appendChild(card);
   }else featured.appendChild(el("div","empty","තවම ලිපි නැහැ."));
 
-  const latest=homeSection(m,"Latest Articles",()=>go("science"),"All articles →");
+  const latest=homeSection(m,"Latest Articles");
   const articleList=el("div","home-article-list");
   if(sortedPosts.length>1)sortedPosts.slice(1,5).forEach(p=>articleList.appendChild(postCard(p)));
   else articleList.appendChild(el("div","empty",sortedPosts.length?"තවත් අලුත් ලිපි නැහැ.":"ලිපි එකතු කළ විට මෙතැන පෙන්වයි."));
