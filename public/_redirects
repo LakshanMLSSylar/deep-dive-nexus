@@ -1,0 +1,6 @@
+# Redirect legacy standalone pages to the matching sections in the current single-page site.
+/gaming.html   /#gaming   301
+/science.html  /#science  301
+/videos.html   /#videos   301
+/about.html    /#about    301
+/contact.html  /#about    301
