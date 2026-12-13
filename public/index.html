@@ -48,6 +48,36 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 .hero{text-align:center;padding:26px 16px}
 .hero .big{font-family:Orbitron,sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:.06em;background:linear-gradient(90deg,var(--cy),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
 .home-intro{padding:28px 18px;text-align:center;background:linear-gradient(145deg,rgba(0,229,255,.09),rgba(168,85,255,.10)),var(--card)}
+.home-intro{position:relative;overflow:hidden;padding:38px 20px 34px;border-color:rgba(0,229,255,.3);background:radial-gradient(ellipse at 15% 10%,rgba(0,229,255,.18),transparent 48%),radial-gradient(ellipse at 90% 90%,rgba(168,85,255,.2),transparent 48%),linear-gradient(145deg,#0b1428,#11152a);color:#f2f6ff}
+.home-intro:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(0,229,255,.15);border-radius:50%;right:-80px;top:-90px;box-shadow:0 0 0 22px rgba(0,229,255,.025),0 0 0 45px rgba(168,85,255,.025);pointer-events:none}
+.home-intro .big{font-size:clamp(1.45rem,6vw,2.05rem);line-height:1.3;letter-spacing:.08em}
+.home-intro .meta{color:#aab8d8;letter-spacing:.16em;font-size:.68rem}
+.home-intro h2{font-size:clamp(1.1rem,4vw,1.45rem);margin:12px 0 4px}
+.home-intro p{color:#c0cbe3;max-width:440px;margin:6px auto 0;font-size:.9rem}
+.home-hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.home-hero-actions button{border:1px solid rgba(0,229,255,.6);border-radius:30px;padding:9px 17px;background:rgba(0,229,255,.1);color:#dffaff;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.home-hero-actions button:last-child{border-color:rgba(168,85,255,.7);background:rgba(168,85,255,.13);color:#f0e2ff}
+.home-featured{border-color:var(--cy);overflow:hidden}
+.home-featured .pv{display:block}
+.home-featured .th{width:100%;height:auto;aspect-ratio:16/9;display:block;margin:0 0 12px;cursor:default;border-radius:10px}
+.home-featured .body{-webkit-line-clamp:4}
+.home-category{position:relative;overflow:hidden;text-align:left;padding:18px 16px;min-height:112px}
+.home-category:after{content:"";position:absolute;width:100px;height:100px;border:1px solid currentColor;border-radius:50%;right:-44px;bottom:-52px;opacity:.13;box-shadow:0 0 0 14px currentColor}
+.home-category strong{font-size:1.05rem}
+.home-category span{font-size:.8rem}
+.home-category em{display:block;font-style:normal;font-size:.72rem;margin-top:9px;opacity:.8}
+.home-category-feature{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.home-topic{min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.home-topic h3{font-size:.83rem;line-height:1.5;margin:0 0 5px}
+.home-topic .meta{font-size:.7rem;margin:0}
+.home-topic a{color:var(--text);text-decoration:none}
+.home-topic a:focus-visible{outline:2px solid var(--cy)}
+.home-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.home-stat{min-width:0;text-align:center;padding:13px 5px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(0,229,255,.06),rgba(168,85,255,.05)),var(--card)}
+.home-stat strong{display:block;font-family:Orbitron,sans-serif;font-size:1.15rem;color:var(--cy);line-height:1.4}
+.home-stat span{display:block;color:var(--sub);font-size:.68rem;line-height:1.4;margin-top:4px}
+.home-video-feature{margin-bottom:10px}
+@media(max-width:380px){.home-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.home-category-feature{grid-template-columns:1fr}}
 .home-intro .big{font-size:clamp(1.35rem,5vw,1.8rem)}
 .home-intro p{color:var(--sub);margin:6px 0 0;font-size:.92rem}
 .home-section{margin:22px 0 10px}
@@ -187,22 +217,42 @@ function renderHome(m){
   intro.appendChild(el("div","meta","EXPLORE BEYOND THE SURFACE"));
   intro.appendChild(el("h2",null,"Discover. Explore. Understand."));
   intro.appendChild(el("p",null,"Science සහ Gaming ලෝකයේ දැනුම, තොරතුරු සහ ගැඹුරු විශ්ලේෂණ එකම තැනකින්."));
+  const heroActions=el("div","home-hero-actions");
+  const scienceExplore=el("button",null,"Explore Science");scienceExplore.onclick=()=>go("science");
+  const gamingExplore=el("button",null,"Explore Gaming");gamingExplore.onclick=()=>go("gaming");
+  heroActions.appendChild(scienceExplore);heroActions.appendChild(gamingExplore);intro.appendChild(heroActions);
   m.appendChild(intro);
-
-  const categories=homeSection(m,"Explore Categories");
-  const tiles=el("div","home-categories");
-  const science=el("button","home-category science");science.appendChild(el("strong",null,"SCIENCE"));science.appendChild(el("span",null,"විද්‍යාව සහ දැනුම"));science.onclick=()=>go("science");
-  const gaming=el("button","home-category gaming");gaming.appendChild(el("strong",null,"GAMING"));gaming.appendChild(el("span",null,"Gaming News, Lore & History"));gaming.onclick=()=>go("gaming");
-  tiles.appendChild(science);tiles.appendChild(gaming);categories.appendChild(tiles);
 
   if(!loaded){m.appendChild(el("div","empty","Loading latest articles and videos..."));return}
   const sortedPosts=posts.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
   const sortedVideos=videos.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const sciencePosts=sortedPosts.filter(p=>p.category==="science");
+  const gamingPosts=sortedPosts.filter(p=>p.category==="gaming");
 
-  const featured=homeSection(m,"Latest Article");
+  const featured=homeSection(m,"Featured Article");
   if(sortedPosts.length){
     const card=postCard(sortedPosts[0]);card.classList.add("home-featured");featured.appendChild(card);
   }else featured.appendChild(el("div","empty","තවම ලිපි නැහැ."));
+
+  const categories=homeSection(m,"Explore Categories");
+  const tiles=el("div","home-categories");
+  const science=el("button","home-category science");science.appendChild(el("strong",null,"SCIENCE"));science.appendChild(el("span",null,"විද්‍යාව සහ දැනුම"));science.appendChild(el("em",null,sciencePosts.length+" Articles"));science.onclick=()=>go("science");
+  const gaming=el("button","home-category gaming");gaming.appendChild(el("strong",null,"GAMING"));gaming.appendChild(el("span",null,"Gaming News, Lore & History"));gaming.appendChild(el("em",null,gamingPosts.length+" Articles"));gaming.onclick=()=>go("gaming");
+  tiles.appendChild(science);tiles.appendChild(gaming);categories.appendChild(tiles);
+
+  const addCategoryTopics=(title,items,tabName)=>{
+    const section=homeSection(m,title,()=>go(tabName),"View all →");
+    if(!items.length){section.appendChild(el("div","empty","තවම ලිපි නැහැ."));return}
+    const grid=el("div","home-category-feature");
+    items.slice(0,2).forEach(p=>{
+      const item=el("div","home-topic");
+      const a=el("a",null,p.title||"Read article");a.href="/article/"+encodeURIComponent(p.id)+"/";item.appendChild(a);
+      item.appendChild(el("div","meta",fmt(p.date)));grid.appendChild(item);
+    });
+    section.appendChild(grid);
+  };
+  addCategoryTopics("Latest in Science",sciencePosts,"science");
+  addCategoryTopics("Latest in Gaming",gamingPosts,"gaming");
 
   const latest=homeSection(m,"Latest Articles");
   const articleList=el("div","home-article-list");
@@ -210,11 +260,28 @@ function renderHome(m){
   else articleList.appendChild(el("div","empty",sortedPosts.length?"තවත් අලුත් ලිපි නැහැ.":"ලිපි එකතු කළ විට මෙතැන පෙන්වයි."));
   latest.appendChild(articleList);
 
-  const vids=homeSection(m,"Latest Videos",()=>go("videos"),"All videos →");
+  const vids=homeSection(m,"Featured Videos",()=>go("videos"),"All videos →");
+  if(sortedVideos.length){
+    const featuredVideo=videoCard(sortedVideos[0],true);featuredVideo.classList.add("home-video-feature");vids.appendChild(featuredVideo);
+  }else vids.appendChild(el("div","empty","තවම videos නැහැ."));
   const videoList=el("div","home-video-list");
-  if(sortedVideos.length)sortedVideos.slice(0,4).forEach(v=>videoList.appendChild(videoCard(v)));
-  else videoList.appendChild(el("div","empty","තවම videos නැහැ."));
-  vids.appendChild(videoList);
+  if(sortedVideos.length>1)sortedVideos.slice(1,5).forEach(v=>videoList.appendChild(videoCard(v)));
+  if(videoList.children.length)vids.appendChild(videoList);
+
+  const stats=homeSection(m,"Nexus at a Glance");
+  const statGrid=el("div","home-stats");
+  [[posts.length,"Articles"],[sciencePosts.length,"Science"],[gamingPosts.length,"Gaming"],[videos.length,"Videos"]].forEach(([value,label])=>{
+    const stat=el("div","home-stat");stat.appendChild(el("strong",null,String(value)));stat.appendChild(el("span",null,label));statGrid.appendChild(stat);
+  });
+  stats.appendChild(statGrid);
+
+  const outro=el("div","card home-intro");
+  outro.appendChild(el("div","big","EXPLORE BEYOND THE SURFACE"));
+  outro.appendChild(el("p",null,"Discover • Explore • Understand"));
+  const outroActions=el("div","home-hero-actions");
+  const exploreArticles=el("button",null,"Explore Articles");exploreArticles.onclick=()=>go("science");
+  const exploreVideos=el("button",null,"Watch Videos");exploreVideos.onclick=()=>go("videos");
+  outroActions.appendChild(exploreArticles);outroActions.appendChild(exploreVideos);outro.appendChild(outroActions);m.appendChild(outro);
 }
 
 function renderPosts(m,filter){
