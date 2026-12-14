@@ -136,7 +136,7 @@ const classesMetadata = [
   '<meta name="twitter:card" content="summary">',
   '<meta name="twitter:title" content="Science Classes | Grade 6 to 11">',
   '<meta name="twitter:description" content="Science classes for Grades 6 to 11.">'
-].join("\\n");
+].join("\n");
 const classesStructuredData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
