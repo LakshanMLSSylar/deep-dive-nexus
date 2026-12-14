@@ -216,9 +216,10 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
       if(target)target.textContent="";
       window.goatcounter.visit_count({
         append:"#nexus-visitor-count",
+        type:"svg",
         path:"TOTAL",
         no_branding:true,
-        style:"div{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#65edff!important;font:600 .9rem Orbitron,sans-serif!important;box-shadow:none!important}#gcvc-for{display:none!important}#gcvc-views{color:#65edff!important;font:600 .9rem Orbitron,sans-serif!important}"
+        style:"#gcvc-border{fill:#10152b;stroke:#00e5ff;stroke-width:1.5}#gcvc{fill:#65edff}#gcvc-for{fill:#b9c8e5}#gcvc-by{display:none}"
       });
     }else if(attempts>=100){
       clearInterval(timer);
