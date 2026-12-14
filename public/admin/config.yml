@@ -36,3 +36,16 @@ collections:
       - {label: "Title", name: title, widget: string}
       - {label: "YouTube link", name: url, widget: string}
       - {label: "Date", name: date, widget: datetime}
+
+  - name: classes
+    label: "Class Articles (Classes)"
+    folder: content/classes
+    create: true
+    extension: json
+    format: json
+    slug: "class-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    fields:
+      - {label: "Title", name: title, widget: string}
+      - {label: "Date", name: date, widget: datetime}
+      - {label: "Image", name: image, widget: image, required: false}
+      - {label: "Text", name: text, widget: text}
