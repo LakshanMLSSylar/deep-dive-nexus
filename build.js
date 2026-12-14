@@ -97,6 +97,7 @@ function makeSitemap(posts) {
 fs.mkdirSync("public", { recursive: true });
 const posts = read("content/posts");
 const classPosts = read("content/classes", "class-");
+classPosts.forEach(post => { post.category = "classes"; });
 const allPosts = posts.concat(classPosts);
 const videos = read("content/videos");
 fs.writeFileSync("public/data.json", JSON.stringify({ posts, classPosts, videos }, null, 2));
