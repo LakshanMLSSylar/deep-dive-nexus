@@ -150,6 +150,23 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 .nexus-footer-inner{max-width:1120px;margin:auto}.nexus-footer-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}.nexus-footer-brand{font-family:Orbitron,sans-serif;font-size:clamp(1.2rem,3vw,1.8rem);font-weight:800;letter-spacing:.07em;background:linear-gradient(90deg,#00e5ff,#b47aff);-webkit-background-clip:text;background-clip:text;color:transparent}.nexus-footer-tagline{margin:8px 0 0;color:#b9c8e5;font-size:.9rem;letter-spacing:.08em}.nexus-footer-intro{max-width:440px;margin:12px 0 0;color:#aab8d2;font-size:.85rem}.nexus-footer-heading{margin:0 0 12px;color:#eaf2ff;font-size:.9rem;letter-spacing:.04em}.nexus-footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.nexus-footer-link{display:flex;align-items:center;gap:9px;min-width:0;padding:10px 12px;border:1px solid rgba(151,174,219,.2);border-radius:11px;background:rgba(7,11,22,.35);color:#dce8ff;text-decoration:none;font-size:.82rem;transition:border-color .2s,background .2s}.nexus-footer-link:hover{border-color:rgba(0,229,255,.65);background:rgba(0,229,255,.07)}.nexus-footer-link .footer-icon{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:8px;background:rgba(0,229,255,.12);color:#65edff;font-weight:800}.nexus-footer-link.community .footer-icon{background:rgba(168,85,255,.16);color:#d4aaff}.nexus-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:26px;padding-top:16px;border-top:1px solid rgba(151,174,219,.18);color:#899bbd;font-size:.72rem}.nexus-footer-bottom p{margin:0}.nexus-footer-bottom .footer-mark{color:#b9c8e5;letter-spacing:.08em}.nexus-visitor-stats{display:flex;align-items:center;gap:9px;color:#b9c8e5;font-size:.75rem}.nexus-visitor-label{letter-spacing:.1em;color:#899bbd;font-size:.68rem}.nexus-visitor-stats #nexus-visitor-count{display:inline-flex;align-items:center;min-height:24px}.nexus-visitor-stats #nexus-visitor-count div{margin:0!important;border:0!important;background:transparent!important;color:#65edff!important;padding:0!important;font:600 .85rem Orbitron, sans-serif!important;box-shadow:none!important}
 @media(max-width:700px){.nexus-footer{margin:0 12px 18px;padding:24px 16px 18px;border-radius:18px}.nexus-footer-top{grid-template-columns:1fr;gap:22px}.nexus-footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}.nexus-footer-bottom{align-items:flex-start;flex-direction:column;gap:5px}}
 @media(min-width:900px){.nexus-footer{margin-top:12px;padding:38px 32px 24px}}
+
+.nexus-classes-cta-wrap{display:flex;justify-content:flex-end;margin-top:14px}
+.nexus-classes-cta{display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border:1px solid rgba(0,229,255,.5);border-radius:14px;background:linear-gradient(110deg,rgba(0,229,255,.13),rgba(168,85,255,.13));color:#eaf6ff;text-decoration:none;font-weight:700;font-size:.85rem}
+.nexus-classes-cta .footer-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(0,229,255,.15);color:#65edff}
+.classes-hero{padding:clamp(24px,5vw,52px);text-align:center;border-color:rgba(0,229,255,.45);background:radial-gradient(ellipse at 10% 0%,rgba(0,229,255,.17),transparent 48%),radial-gradient(ellipse at 95% 100%,rgba(168,85,255,.16),transparent 48%),linear-gradient(145deg,#0b1428,#11152a)}
+.classes-kicker{font-family:Orbitron,sans-serif;color:#65edff;letter-spacing:.12em;font-size:.8rem}
+.classes-title{font-family:Orbitron,sans-serif;color:#65edff;font-size:clamp(1.8rem,6vw,3.2rem);line-height:1.25;margin:10px 0}
+.classes-grade{color:#f1f5ff;font-size:clamp(1.15rem,3.8vw,1.8rem);font-weight:700;letter-spacing:.06em}
+.classes-description{max-width:700px;margin:12px auto 0;color:#c0cbe3}
+.classes-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 28px}
+.classes-info-card{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.classes-info-card h3{margin:0 0 6px;color:var(--cy);font-size:1rem}
+.classes-info-card p{margin:0;color:var(--text)}
+.classes-articles-heading{margin:28px 2px 12px;font-size:1.2rem}
+.classes-articles-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.classes-articles-grid .card{min-width:0;margin:0}
+@media(max-width:700px){.nexus-classes-cta-wrap{justify-content:center}.nexus-classes-cta{width:100%;justify-content:center}.classes-info-grid,.classes-articles-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -202,6 +219,7 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
       <a class="nexus-footer-link community" href="https://www.facebook.com/share/g/1EdaZJV9BF/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="footer-icon">R</span>Resident Evil Community</a>
     </div>
   </div>
+<div class="nexus-classes-cta-wrap"><a class="nexus-classes-cta" href="/classes/"><span class="footer-icon">S</span><span>Grade 6 - 11 Classes</span><span aria-hidden="true">→</span></a></div>
 </footer>
 <script data-goatcounter="https://deepdivenexux.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -232,14 +250,15 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 <script>window.NEXUS_ARTICLE_ID=null;</script>
 <script>
 const TABS=[["home","Home 🏠"],["science","Science 🔬"],["gaming","Gaming 🎮"],["videos","Videos ▶️"],["about","About ℹ️"]];
-const CATS={science:"Science",gaming:"Gaming",general:"General"};
+const CATS={science:"Science",gaming:"Gaming",general:"General",classes:"Classes"};
 const LINKS=[
 ["f","Deep Dive Gaming","Facebook","https://www.facebook.com/DeepDiveGamingwithLakshan"],
 ["y","Deep Dive Gaming","YouTube","https://youtube.com/@deepdivegamingmls?si=IpLOxt8kDsedWOHZ"],
 ["y","Deep Dive Gaming Walkthroughs","YouTube","https://youtube.com/@deepdivegamingwithlakshan"],
 ["f","Science with Lakshan","Facebook","https://www.facebook.com/share/18zuEHUvdy/?mibextid=wwXIfr"],
 ["y","Science with Lakshan","YouTube","https://youtube.com/@lakshanmlsgunawardhana"]];
-let tab=(location.hash||"#home").slice(1),posts=[],videos=[],loaded=false,searchMode=false;
+let tab=(location.hash||"#home").slice(1),posts=[],classPosts=[],videos=[],loaded=false,searchMode=false;
+const isClassesPage=location.pathname.replace(/\/+$/, "")==="/classes";
 if(!TABS.some(t=>t[0]===tab))tab="home";
 
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -375,11 +394,28 @@ function renderPosts(m,filter){
   }else list.forEach(p=>m.appendChild(postCard(p)));
 }
 
+function renderClasses(m){
+ const hero=el("section","card classes-hero");
+ hero.appendChild(el("div","classes-kicker","DEEP DIVE NEXUS · SCIENCE EDUCATION"));
+ hero.appendChild(el("h1","classes-title","SCIENCE CLASS"));
+ hero.appendChild(el("div","classes-grade","GRADE 6 TO 11"));
+ hero.appendChild(el("p","classes-description","විද්‍යාව විෂයය සරලව, පැහැදිලිව සහ ක්‍රමානුකූලව ඉගෙනගැනීමට Grade 6 සිට Grade 11 දක්වා පන්ති."));
+ m.appendChild(hero);
+ const venues=el("div","classes-info-grid");
+ const hall=el("section","classes-info-card");hall.appendChild(el("h3",null,"HALL CLASS"));hall.appendChild(el("p",null,"The Future – Nawalapitiya"));
+ const online=el("section","classes-info-card");online.appendChild(el("h3",null,"ONLINE CLASS"));online.appendChild(el("p",null,"Vision Online School"));
+ venues.appendChild(hall);venues.appendChild(online);m.appendChild(venues);
+ m.appendChild(el("h2","classes-articles-heading","CLASS ARTICLES & UPDATES"));
+ if(!loaded){m.appendChild(el("div","empty","Loading class articles..."));return}
+ const ordered=classPosts.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+ if(!ordered.length){m.appendChild(el("div","empty","Class articles and updates will appear here soon."));return}
+ const grid=el("div","classes-articles-grid");ordered.forEach(p=>grid.appendChild(postCard(p)));m.appendChild(grid);
+}
 function renderSearch(m){
   const input=document.getElementById("searchInput");
   const raw=input.value.trim(),q=raw.toLocaleLowerCase();
   if(!q){m.appendChild(el("div","empty","Search articles and videos by title or content."));return}
-  const matchedPosts=posts.filter(p=>[p.title,p.text,p.category].some(v=>String(v||"").toLocaleLowerCase().includes(q)));
+  const matchedPosts=posts.concat(classPosts).filter(p=>[p.title,p.text,p.category].some(v=>String(v||"").toLocaleLowerCase().includes(q)));
   const matchedVideos=videos.filter(v=>[v.title,v.url].some(x=>String(x||"").toLocaleLowerCase().includes(q)));
   m.appendChild(el("div","search-result-label","Search results for “"+raw+"”"));
   if(!matchedPosts.length&&!matchedVideos.length){m.appendChild(el("div","empty","No matching articles or videos found."));return}
@@ -431,7 +467,7 @@ function relatedTokens(value){
 function renderRelatedArticles(container,current){
   const currentCategory=CATS[current.category]?current.category:"general";
   const sourceTokens=relatedTokens((current.title||"")+" "+(current.text||""));
-  const candidates=posts.filter(p=>p.id!==current.id&&(CATS[p.category]?p.category:"general")===currentCategory).map(p=>{
+  const candidates=posts.concat(classPosts).filter(p=>p.id!==current.id&&(CATS[p.category]?p.category:"general")===currentCategory).map(p=>{
     const titleTokens=relatedTokens(p.title||"");
     const bodyTokens=relatedTokens(p.text||"");
     let score=0;
@@ -455,7 +491,7 @@ function renderRelatedArticles(container,current){
 function renderArticle(m){
   const id=window.NEXUS_ARTICLE_ID;
   if(!loaded){m.appendChild(el("div","empty","Loading article..."));return}
-  const p=posts.find(item=>item.id===id);
+  const p=posts.concat(classPosts).find(item=>item.id===id);
   if(!p){m.appendChild(el("div","card", "Article not found."));const back=el("button","article-back","← Back to DEEP DIVE NEXUS");back.onclick=()=>location.href="/";m.appendChild(back);return}
   const back=el("button","article-back","← Back to DEEP DIVE NEXUS");back.onclick=()=>location.href="/";m.appendChild(back);
   const c=el("article","card article-page");
@@ -497,6 +533,7 @@ function render(){
   renderNav();
   const m=document.getElementById("main");m.textContent="";
   if(window.NEXUS_ARTICLE_ID)renderArticle(m);
+  else if(isClassesPage)renderClasses(m);
   else if(searchMode)renderSearch(m);
   else if(tab==="home")renderHome(m);
   else if(tab==="science")renderPosts(m,"science");
@@ -515,7 +552,7 @@ document.getElementById("searchClose").addEventListener("click",()=>{
 });
 document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();searchMode=true;render();});
 render();
-fetch("/data.json").then(r=>r.json()).then(d=>{posts=d.posts||[];videos=d.videos||[];loaded=true;render()}).catch(()=>{loaded=true;render()});
+fetch("/data.json").then(r=>r.json()).then(d=>{posts=d.posts||[];classPosts=d.classPosts||[];videos=d.videos||[];loaded=true;render()}).catch(()=>{loaded=true;render()});
 </script>
 </body>
 </html>

@@ -4,14 +4,14 @@ const path = require("path");
 
 const SITE_URL = "https://deepdivenexus.netlify.app";
 
-function read(dir) {
+function read(dir, idPrefix = "") {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir)
     .filter(file => file.endsWith(".json"))
     .map(file => {
       try {
         const item = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
-        item.id = file.replace(/\.json$/i, "");
+        item.id = idPrefix + file.replace(/\.json$/i, "");
         return item;
       } catch (error) {
         console.warn("Skipping invalid JSON:", file, error.message);
@@ -96,8 +96,11 @@ function makeSitemap(posts) {
 
 fs.mkdirSync("public", { recursive: true });
 const posts = read("content/posts");
+const classPosts = read("content/classes", "class-");
+classPosts.forEach(post => { post.category = "classes"; });
+const allPosts = posts.concat(classPosts);
 const videos = read("content/videos");
-fs.writeFileSync("public/data.json", JSON.stringify({ posts, videos }, null, 2));
+fs.writeFileSync("public/data.json", JSON.stringify({ posts, classPosts, videos }, null, 2));
 
 const template = fs.readFileSync("public/index.html", "utf8");
 const homeStructuredData = {
@@ -114,16 +117,44 @@ const homeTemplate = template.replace(
 );
 const articleRoot = path.join("public", "article");
 fs.rmSync(articleRoot, { recursive: true, force: true });
-for (const post of posts) {
+for (const post of allPosts) {
   const articleDir = path.join(articleRoot, post.id);
   fs.mkdirSync(articleDir, { recursive: true });
   fs.writeFileSync(path.join(articleDir, "index.html"), makeArticlePage(template, post));
 }
 fs.writeFileSync("public/index.html", homeTemplate);
-fs.writeFileSync("public/sitemap.xml", makeSitemap(posts));
+const classesUrl = SITE_URL + "/classes/";
+const classesMetadata = [
+  "<title>Science Classes | Grade 6 to 11 | DEEP DIVE NEXUS</title>",
+  '<meta name="description" content="Science classes for Grades 6 to 11 at The Future, Nawalapitiya and Vision Online School. Explore class details and updates.">',
+  '<meta name="robots" content="index, follow, max-image-preview:large">',
+  '<link rel="canonical" href="' + classesUrl + '">',
+  '<meta property="og:type" content="website">',
+  '<meta property="og:site_name" content="DEEP DIVE NEXUS">',
+  '<meta property="og:title" content="Science Classes | Grade 6 to 11">',
+  '<meta property="og:description" content="Science classes for Grades 6 to 11 at The Future, Nawalapitiya and Vision Online School.">',
+  '<meta property="og:url" content="' + classesUrl + '">',
+  '<meta name="twitter:card" content="summary">',
+  '<meta name="twitter:title" content="Science Classes | Grade 6 to 11">',
+  '<meta name="twitter:description" content="Science classes for Grades 6 to 11.">'
+].join("\n");
+const classesStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Science Classes | Grade 6 to 11",
+  url: classesUrl,
+  description: "Science classes for Grades 6 to 11 at The Future, Nawalapitiya and Vision Online School."
+};
+const classesTemplate = template
+  .replace("<!-- SEO_METADATA -->", classesMetadata)
+  .replace("<!-- STRUCTURED_DATA -->", '<script type="application/ld+json">' + jsonForHtml(classesStructuredData) + '</script>');
+const classesDir = path.join("public", "classes");
+fs.mkdirSync(classesDir, { recursive: true });
+fs.writeFileSync(path.join(classesDir, "index.html"), classesTemplate);
+fs.writeFileSync("public/sitemap.xml", makeSitemap(allPosts).replace("</urlset>", "<url><loc>" + escapeHtml(classesUrl) + "</loc></url>\n</urlset>"));
 fs.writeFileSync(
   "public/robots.txt",
   "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n"
 );
 
-console.log(`DEEP DIVE NEXUS data.json generated; ${posts.length} shareable article pages and sitemap entries created.`);
+console.log(`DEEP DIVE NEXUS data.json generated; ${allPosts.length} shareable article pages plus the Classes page and sitemap entries created.`);
