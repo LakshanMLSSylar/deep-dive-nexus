@@ -43,7 +43,7 @@ collections:
     create: true
     extension: json
     format: json
-    slug: "class-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
     fields:
       - {label: "Title", name: title, widget: string}
       - {label: "Date", name: date, widget: datetime}
