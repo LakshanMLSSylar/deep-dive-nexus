@@ -150,10 +150,10 @@ const classesTemplate = template
 const classesDir = path.join("public", "classes");
 fs.mkdirSync(classesDir, { recursive: true });
 fs.writeFileSync(path.join(classesDir, "index.html"), classesTemplate);
-fs.writeFileSync("public/sitemap.xml", makeSitemap(allPosts).replace("</urlset>", "<url><loc>" + escapeHtml(classesUrl) + "</loc></url>\\n</urlset>"));
+fs.writeFileSync("public/sitemap.xml", makeSitemap(allPosts).replace("</urlset>", "<url><loc>" + escapeHtml(classesUrl) + "</loc></url>\n</urlset>"));
 fs.writeFileSync(
   "public/robots.txt",
   "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n"
 );
 
-console.log(`DEEP DIVE NEXUS data.json generated; ${posts.length} shareable article pages and sitemap entries created.`);
+console.log(`DEEP DIVE NEXUS data.json generated; ${allPosts.length} shareable article pages plus the Classes page and sitemap entries created.`);
