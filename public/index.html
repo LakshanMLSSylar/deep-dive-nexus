@@ -286,7 +286,7 @@ if(!TABS.some(t=>t[0]===tab))tab="home";
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function fmt(ts){try{return new Date(ts).toLocaleString("si-LK",{dateStyle:"medium",timeStyle:"short"})}catch(e){return ""}}
 function safeUrl(u){u=(u||"").trim();return /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u)?u:null}
-function go(k){if(isClassesPage){location.href="/#"+k;return}window.NEXUS_ARTICLE_ID=null;searchMode=false;tab=k;location.hash=k;render();window.scrollTo(0,0)}
+function go(k){if(isClassesPage){location.href="/#"+k;return}if(window.__nexusReadingProgressHandler){window.removeEventListener("scroll",window.__nexusReadingProgressHandler);window.removeEventListener("resize",window.__nexusReadingProgressHandler);window.__nexusReadingProgressHandler=null}const oldProgress=document.querySelector(".reading-progress");if(oldProgress)oldProgress.remove();window.NEXUS_ARTICLE_ID=null;searchMode=false;tab=k;location.hash=k;render();window.scrollTo(0,0)}
 window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(TABS.some(t=>t[0]===k)&&k!==tab){tab=k;render()}});
 
 function renderNav(){
