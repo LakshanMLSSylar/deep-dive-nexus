@@ -23,6 +23,11 @@ collections:
           - {label: Science, value: science}
           - {label: Gaming, value: gaming}
       - {label: "Image", name: image, widget: image, required: false}
+      - label: "SEO Description (Optional)"
+        name: seo_description
+        widget: text
+        required: false
+        hint: "Google Search සහ Social Media Preview සඳහා කෙටි විස්තරයක්. හිස්ව තැබුවහොත් ලිපියේ මුල් කොටස භාවිත වේ."
       - {label: "Text", name: text, widget: text}
   - name: videos
     label: "Videos (YouTube)"
