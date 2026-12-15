@@ -71,7 +71,7 @@ ${imageTags}
     author: { "@type": "Person", name: "Lakshan Gunawardhana" },
     publisher: { "@type": "Organization", name: "DEEP DIVE NEXUS", url: SITE_URL },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    articleSection: post.category || "General",
+    articleSection: post.category || "Science",
     ...(image ? { image: [image] } : {})
   };
   return template
