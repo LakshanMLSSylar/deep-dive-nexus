@@ -38,7 +38,7 @@ function articleUrl(post) {
 
 function makeArticlePage(template, post) {
   const title = escapeHtml(post.title || "DEEP DIVE NEXUS");
-  const description = escapeHtml(String(post.text || "").replace(/\s+/g, " ").slice(0, 180));
+  const description = escapeHtml(String(post.seo_description || post.text || "").replace(/\s+/g, " ").trim().slice(0, 180));
   const url = articleUrl(post);
   const image = typeof post.image === "string" && post.image.startsWith("/uploads/")
     ? SITE_URL + post.image
@@ -65,7 +65,7 @@ ${imageTags}
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title || "DEEP DIVE NEXUS",
-    description: String(post.text || "").replace(/\s+/g, " ").slice(0, 300),
+    description: String(post.seo_description || post.text || "").replace(/\s+/g, " ").trim().slice(0, 300),
     datePublished: post.date || undefined,
     dateModified: post.date || undefined,
     author: { "@type": "Person", name: "Lakshan Gunawardhana" },
