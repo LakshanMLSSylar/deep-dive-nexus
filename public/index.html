@@ -515,25 +515,46 @@ function renderArticle(m){
 }
 
 function renderAbout(m){
-  const c=el("div","card");
-  c.appendChild(el("h3",null,"About DEEP DIVE NEXUS"));
-  c.appendChild(el("p","body","DEEP DIVE NEXUS is a platform dedicated to exploring the worlds of Science and Gaming. Our goal is to share knowledge, information, discoveries, gaming news, history, and in-depth articles in an engaging and accessible way."));
-  c.appendChild(el("p","body","Founded by Lakshan Gunawardhana, a B.Ed (Science) qualified Government School Science Teacher, Science Educator, and Gaming Content Creator, DEEP DIVE NEXUS brings together two different worlds under one platform."));
-  c.appendChild(el("div","slogan","Explore Beyond the Surface."));
-  c.appendChild(el("div","meta","Main Categories: Science | Gaming"));
-  m.appendChild(c);
-  const l=el("div","card");l.appendChild(el("h3",null,"🔗 Our Channels"));
+  const sections=[
+    ["About DEEP DIVE NEXUS",
+     "DEEP DIVE NEXUS is a digital platform dedicated to exploring Science and Gaming. We make scientific knowledge accessible while bringing readers gaming news, history, lore, and in-depth features.",
+     "Founded by Lakshan Gunawardhana, a B.Ed (Science) qualified Government School Science Teacher, Science Educator, and Gaming Content Creator."],
+    ["Our Vision",
+     "To become a trusted digital knowledge platform that inspires curiosity, encourages exploration, and connects people with the fascinating worlds of Science and Gaming. We envision a community where knowledge goes beyond boundaries, creativity thrives, and every discovery opens the door to new possibilities."],
+    ["Our Mission",
+     "Our mission is to make knowledge accessible, engaging, and meaningful through informative Science content and in-depth Gaming articles. We are committed to sharing reliable information, exploring ideas, explaining complex subjects in simple ways, and creating content that educates, entertains, and inspires our audience."],
+    ["Science",
+     "Explore scientific discoveries, technology, the natural world, school Science, O/L Science, and educational topics."],
+    ["Gaming",
+     "Discover gaming news, reviews, game lore, gaming history, and stories from across the video game industry."],
+    ["Our Content Standards",
+     "We aim to use reliable sources, communicate clearly, and distinguish established facts from opinions or speculation. We also aim to correct information when an error or necessary update is identified."],
+    ["Who We Create For",
+     "Our content is created for students, educators, curious learners, and readers who enjoy exploring video game news, history, and stories."],
+    ["About the Creator",
+     "Lakshan Gunawardhana · B.Ed (Science) · Government School Science Teacher · SLTS 2 (II) · Science Educator & Content Creator."]
+  ];
+  sections.forEach(([title,...paragraphs])=>{
+    const card=el("div","card");
+    card.appendChild(el("h3",null,title));
+    paragraphs.forEach(p=>card.appendChild(el("p","body",p)));
+    m.appendChild(card);
+  });
+  const slogan=el("div","slogan","Explore Beyond the Surface.");
+  m.appendChild(slogan);
+  const l=el("div","card");l.appendChild(el("h3",null,"Our Channels"));
   LINKS.forEach(([t,n,p,u])=>{
     const a=el("a","lnk");a.href=u;a.target="_blank";a.rel="noopener";
     a.appendChild(el("div","i "+(t==="f"?"fb":"yt"),t==="f"?"f":"▶"));
     const d=el("div",null,n);d.appendChild(el("small",null,p));a.appendChild(d);l.appendChild(a);
   });
   m.appendChild(l);
-  const e=el("div","card");e.appendChild(el("h3",null,"✉️ Contact"));
+  const e=el("div","card");e.appendChild(el("h3",null,"Contact"));
   const a=el("a",null,"lakshangunawardhanamls@gmail.com");a.href="mailto:lakshangunawardhanamls@gmail.com";a.style.color="var(--cy)";
-  e.appendChild(a);m.appendChild(e);
+  e.appendChild(a);
+  const contact=el("a","lnk","Contact Us");contact.href="contact.html";e.appendChild(contact);
+  m.appendChild(e);
 }
-
 function render(){
   renderNav();
   const m=document.getElementById("main");m.textContent="";
