@@ -4,3 +4,5 @@
 /videos.html   /#videos   301
 /about.html    /#about    301
 /contact.html  /#about    301
+/about         /#about    301
+/about/        /#about    301
