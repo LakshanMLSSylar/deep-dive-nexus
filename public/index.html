@@ -431,7 +431,7 @@ function renderSearch(m){
 function youtubeId(link){
   const safe=safeUrl(link);if(!safe)return null;
   try{
-    const u=new URL(safe),host=u.hostname.replace(/^www\\./,"").replace(/^m\\./,"");
+    const u=new URL(safe),host=u.hostname.replace(/^www\./,"").replace(/^m\./,"");
     if(host==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||null;
     if(host==="youtube.com"){
       const v=u.searchParams.get("v");if(v)return v;
