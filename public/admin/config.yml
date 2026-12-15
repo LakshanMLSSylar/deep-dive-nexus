@@ -18,11 +18,10 @@ collections:
       - label: "Category"
         name: category
         widget: select
-        default: general
+        default: science
         options:
           - {label: Science, value: science}
           - {label: Gaming, value: gaming}
-          - {label: General, value: general}
       - {label: "Image", name: image, widget: image, required: false}
       - {label: "Text", name: text, widget: text}
   - name: videos
