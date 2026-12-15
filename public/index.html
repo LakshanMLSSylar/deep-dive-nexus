@@ -354,7 +354,7 @@ function renderHome(m){
     imagePosts.forEach(p=>track.appendChild(addStory(p)));
     viewport.appendChild(track);
     strip.appendChild(viewport);
-    if(imagePosts.length>1)viewport.classList.add("is-animated");
+    if(imagePosts.length>1){viewport.classList.add("is-animated");track.style.animationDuration=(imagePosts.length*2)+"s";track.style.animationTimingFunction="steps("+imagePosts.length+",end)";}
     const pause=()=>viewport.classList.add("is-paused");
     const resume=()=>viewport.classList.remove("is-paused");
     viewport.addEventListener("mouseenter",pause);
