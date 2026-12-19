@@ -53,3 +53,22 @@ collections:
       - {label: "Date", name: date, widget: datetime}
       - {label: "Image", name: image, widget: image, required: false}
       - {label: "Text", name: text, widget: text}
+
+  - name: free-games
+    label: "Free Games"
+    folder: content/free-games
+    create: true
+    extension: json
+    format: json
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    fields:
+      - {label: "Game Name", name: title, widget: string}
+      - {label: "Game Image", name: image, widget: image}
+      - label: "Platform"
+        name: platform
+        widget: select
+        options:
+          - {label: Steam, value: steam}
+          - {label: Epic Games, value: epic}
+          - {label: GOG, value: gog}
+      - {label: "Direct Store Link", name: url, widget: string}
