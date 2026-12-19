@@ -99,8 +99,8 @@ const posts = read("content/posts");
 const classPosts = read("content/classes", "class-");
 classPosts.forEach(post => { post.category = "classes"; });
 const allPosts = posts.concat(classPosts);
-const videos = read("content/videos");
-fs.writeFileSync("public/data.json", JSON.stringify({ posts, classPosts, videos }, null, 2));
+const videos = read("content/videos");\nconst freeGames = read("content/free-games").sort((a, b) => String(b.id || "").localeCompare(String(a.id || "")));
+fs.writeFileSync("public/data.json", JSON.stringify({ posts, classPosts, videos, freeGames }, null, 2));
 
 const template = fs.readFileSync("public/index.html", "utf8");
 const homeStructuredData = {
