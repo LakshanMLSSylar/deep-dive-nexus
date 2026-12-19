@@ -136,6 +136,17 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 .more{background:none;border:0;color:var(--cy);font-size:.85rem;font-weight:600;font-family:inherit;padding:0;margin-top:6px;cursor:pointer}
 .full{width:100%;border-radius:10px;margin:4px 0 8px;display:block}
 .vid,.lnk{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.free-games-intro{margin-bottom:16px;padding:18px;background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(168,85,255,.10)),var(--card)}
+.free-games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.free-game-card{overflow:hidden;padding:0;margin:0;min-width:0}
+.free-game-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg)}
+.free-game-content{padding:12px 13px 14px}
+.free-game-content h3{font-size:.96rem;line-height:1.45;margin:0 0 9px}
+.free-game-platform{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:20px;padding:3px 9px;color:var(--cy);font-size:.68rem;font-weight:700;letter-spacing:.04em;margin-bottom:10px}
+.free-game-link{display:block;text-align:center;border:1px solid rgba(0,229,255,.5);border-radius:9px;padding:8px 10px;background:rgba(0,229,255,.09);color:var(--cy);font-size:.8rem;font-weight:700;text-decoration:none}
+.free-game-link:hover,.free-game-link:focus-visible{background:rgba(0,229,255,.17);outline:2px solid var(--cy);outline-offset:2px}
+@media(max-width:520px){.free-games-grid{gap:9px}.free-game-content{padding:10px}.free-game-content h3{font-size:.83rem}.free-game-link{font-size:.72rem;padding:7px 5px}}
+@media(min-width:900px){.free-games-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 .video-card{overflow:hidden;padding:0}
 .video-thumb-link{display:block;position:relative;aspect-ratio:16/9;background:var(--bg);overflow:hidden}
 .video-thumb{display:block;width:100%;height:100%;object-fit:cover}
@@ -272,7 +283,7 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 </script>
 <script>window.NEXUS_ARTICLE_ID=null;</script>
 <script>
-const TABS=[["home","Home 🏠"],["science","Science 🔬"],["gaming","Gaming 🎮"],["videos","Videos ▶️"],["about","About ℹ️"]];
+const TABS=[["home","Home 🏠"],["science","Science 🔬"],["gaming","Gaming 🎮"],["freegames","Free Games 🎁"],["videos","Videos ▶️"],["about","About ℹ️"]];
 const CATS={science:"Science",gaming:"Gaming",general:"General",classes:"Classes"};
 const LINKS=[
 ["f","Deep Dive Gaming","Facebook","https://www.facebook.com/DeepDiveGamingwithLakshan"],
@@ -280,7 +291,7 @@ const LINKS=[
 ["y","Deep Dive Gaming Walkthroughs","YouTube","https://youtube.com/@deepdivegamingwithlakshan"],
 ["f","Science with Lakshan","Facebook","https://www.facebook.com/share/18zuEHUvdy/?mibextid=wwXIfr"],
 ["y","Science with Lakshan","YouTube","https://youtube.com/@lakshanmlsgunawardhana"]];
-let tab=(location.hash||"#home").slice(1),posts=[],classPosts=[],videos=[],loaded=false,searchMode=false;
+let tab=(location.hash||"#home").slice(1),posts=[],classPosts=[],videos=[],freeGames=[],loaded=false,searchMode=false;
 const isClassesPage=location.pathname.replace(/\/+$/, "")==="/classes";
 if(!TABS.some(t=>t[0]===tab))tab="home";
 
@@ -503,6 +514,38 @@ function videoCard(v,featured=false){
   const info=el("div","video-info");if(v.title)info.appendChild(el("h3",null,v.title));
   info.appendChild(el("div","meta",fmt(v.date)));c.appendChild(info);return c;
 }
+function renderFreeGames(m){
+  const intro=el("section","card free-games-intro");
+  intro.appendChild(el("h2",null,"Free Games"));
+  intro.appendChild(el("p","meta","Currently available free games from Steam, Epic Games Store and GOG."));
+  m.appendChild(intro);
+  if(!loaded){m.appendChild(el("div","empty","Loading free games..."));return}
+  if(!freeGames.length){m.appendChild(el("div","empty","දැනට Free Games එකතු කරලා නැහැ. Please check back later."));return}
+  const grid=el("div","free-games-grid");
+  freeGames.forEach(game=>{
+    const title=String(game.title||"").trim();
+    const image=typeof game.image==="string"&&/^\/uploads\/[\w.\-]+$/.test(game.image)?game.image:"";
+    const url=String(game.url||"").trim();
+    const platform=String(game.platform||"").toLowerCase();
+    const allowedPlatforms={steam:"Steam",epic:"Epic Games",gog:"GOG"};
+    let parsed=null;
+    try{parsed=new URL(url)}catch(e){}
+    const host=parsed?parsed.hostname.toLowerCase():"";
+    const allowedHost=host==="store.steampowered.com"||host==="store.epicgames.com"||host==="www.gog.com"||host==="gog.com";
+    if(!title||!allowedPlatforms[platform]||!parsed||parsed.protocol!=="https:"||!allowedHost)return;
+    const card=el("article","card free-game-card");
+    if(image){const img=el("img","free-game-image");img.src=image;img.alt=title;img.loading="lazy";img.decoding="async";card.appendChild(img)}
+    const content=el("div","free-game-content");
+    content.appendChild(el("h3",null,title));
+    content.appendChild(el("span","free-game-platform",allowedPlatforms[platform]));
+    const link=el("a","free-game-link","GET FREE GAME ↗");
+    link.href=parsed.href;link.target="_blank";link.rel="noopener noreferrer";
+    content.appendChild(link);card.appendChild(content);grid.appendChild(card);
+  });
+  if(!grid.children.length){m.appendChild(el("div","empty","No valid free game links are available right now."));return}
+  m.appendChild(grid);
+}
+
 function renderVideos(m){
   if(!loaded){m.appendChild(el("div","empty","Loading..."));return}
   if(!videos.length){m.appendChild(el("div","empty","තවම videos නැහැ. No videos yet."));return}
@@ -629,7 +672,7 @@ function render(){
   else if(tab==="home")renderHome(m);
   else if(tab==="science")renderPosts(m,"science");
   else if(tab==="gaming")renderPosts(m,"gaming");
-  else if(tab==="videos")renderVideos(m);
+  else if(tab==="videos")renderVideos(m);\n  else if(tab==="freegames")renderFreeGames(m);
   else renderAbout(m);
 }
 
@@ -647,7 +690,7 @@ document.getElementById("searchInput").addEventListener("keydown",e=>{if(e.key==
 document.addEventListener("click",e=>{const p=document.getElementById("searchPanel");if(p&&!p.contains(e.target)&&e.target!==document.getElementById("searchToggle"))document.getElementById("searchSuggestions").hidden=true});
 document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();runSearch(document.getElementById("searchInput").value)});
 render();
-fetch("/data.json").then(r=>r.json()).then(d=>{posts=d.posts||[];classPosts=d.classPosts||[];videos=d.videos||[];loaded=true;render()}).catch(()=>{loaded=true;render()});
+fetch("/data.json").then(r=>r.json()).then(d=>{posts=d.posts||[];classPosts=d.classPosts||[];videos=d.videos||[];freeGames=(d.freeGames||[]).slice().sort((a,b)=>String(b.id||"").localeCompare(String(a.id||"")));loaded=true;render()}).catch(()=>{loaded=true;render()});
 </script>
 <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 <script>
