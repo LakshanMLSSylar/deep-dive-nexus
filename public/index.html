@@ -133,6 +133,7 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 .pv{display:flex;gap:12px;align-items:flex-start}
 .th{flex:none;width:92px;height:92px;border-radius:10px;object-fit:cover;background:var(--bg);cursor:pointer}
 .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.article-load-count{text-align:center;color:var(--sub);font-size:.78rem;margin:18px 0 8px}.article-load-more-wrap{display:flex;justify-content:center;margin:10px 0 24px}.article-load-more{width:100%;max-width:360px;border:1px solid var(--cy);border-radius:12px;padding:11px 16px;background:rgba(0,229,255,.08);color:var(--cy);font:inherit;font-weight:700;cursor:pointer}.article-load-more:hover,.article-load-more:focus-visible{background:rgba(0,229,255,.15);outline:2px solid var(--cy);outline-offset:2px}
 .more{background:none;border:0;color:var(--cy);font-size:.85rem;font-weight:600;font-family:inherit;padding:0;margin-top:6px;cursor:pointer}
 .full{width:100%;border-radius:10px;margin:4px 0 8px;display:block}
 .vid,.lnk{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
@@ -291,15 +292,15 @@ const LINKS=[
 ["y","Deep Dive Gaming Walkthroughs","YouTube","https://youtube.com/@deepdivegamingwithlakshan"],
 ["f","Science with Lakshan","Facebook","https://www.facebook.com/share/18zuEHUvdy/?mibextid=wwXIfr"],
 ["y","Science with Lakshan","YouTube","https://youtube.com/@lakshanmlsgunawardhana"]];
-let tab=(location.hash||"#home").slice(1),posts=[],classPosts=[],videos=[],freeGames=[],loaded=false,searchMode=false;
+let tab=(location.hash||"#home").slice(1),posts=[],classPosts=[],videos=[],freeGames=[],loaded=false,searchMode=false,visiblePostCount=10;
 const isClassesPage=location.pathname.replace(/\/+$/, "")==="/classes";
 if(!TABS.some(t=>t[0]===tab))tab="home";
 
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function fmt(ts){try{return new Date(ts).toLocaleString("si-LK",{dateStyle:"medium",timeStyle:"short"})}catch(e){return ""}}
 function safeUrl(u){u=(u||"").trim();return /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u)?u:null}
-function go(k){if(isClassesPage){location.href="/#"+k;return}if(window.__nexusReadingProgressHandler){window.removeEventListener("scroll",window.__nexusReadingProgressHandler);window.removeEventListener("resize",window.__nexusReadingProgressHandler);window.__nexusReadingProgressHandler=null}const oldProgress=document.querySelector(".reading-progress");if(oldProgress)oldProgress.remove();window.NEXUS_ARTICLE_ID=null;searchMode=false;tab=k;location.hash=k;render();window.scrollTo(0,0)}
-window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(TABS.some(t=>t[0]===k)&&k!==tab){tab=k;render()}});
+function go(k){if(isClassesPage){location.href="/#"+k;return}if(window.__nexusReadingProgressHandler){window.removeEventListener("scroll",window.__nexusReadingProgressHandler);window.removeEventListener("resize",window.__nexusReadingProgressHandler);window.__nexusReadingProgressHandler=null}const oldProgress=document.querySelector(".reading-progress");if(oldProgress)oldProgress.remove();window.NEXUS_ARTICLE_ID=null;searchMode=false;tab=k;visiblePostCount=10;location.hash=k;render();window.scrollTo(0,0)}
+window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(TABS.some(t=>t[0]===k)&&k!==tab){tab=k;visiblePostCount=10;render()}});
 
 function renderNav(){
   const n=document.getElementById("nav");n.textContent="";
@@ -452,11 +453,23 @@ function renderPosts(m,filter){
   const list=posts.filter(p=>!filter||p.category===filter);
   if(!loaded){m.appendChild(el("div","empty","Loading..."));return}
   if(!list.length){m.appendChild(el("div","empty","තවම ලිපි නැහැ. No posts yet."));return}
+  const visible=list.slice(0,visiblePostCount);
   if(filter){
     const grid=el("div","category-article-grid");
-    list.forEach(p=>grid.appendChild(postCard(p)));
+    visible.forEach(p=>grid.appendChild(postCard(p)));
     m.appendChild(grid);
-  }else list.forEach(p=>m.appendChild(postCard(p)));
+  }else visible.forEach(p=>m.appendChild(postCard(p)));
+  const count=el("div","article-load-count",`Showing ${visible.length} of ${list.length} articles`);
+  count.setAttribute("aria-live","polite");
+  m.appendChild(count);
+  if(visible.length<list.length){
+    const moreWrap=el("div","article-load-more-wrap");
+    const more=el("button","article-load-more","Load More Articles");
+    more.type="button";
+    more.setAttribute("aria-label","Load 10 more articles");
+    more.onclick=()=>{visiblePostCount=Math.min(visiblePostCount+10,list.length);render()};
+    moreWrap.appendChild(more);m.appendChild(moreWrap);
+  }
 }
 
 function renderClasses(m){
