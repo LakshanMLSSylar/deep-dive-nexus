@@ -84,6 +84,18 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 .home-stat span{display:block;color:var(--sub);font-size:.68rem;line-height:1.4;margin-top:4px}
 .home-video-feature{margin-bottom:10px}
  .home-story-strip-section{overflow:hidden}
+.home-discover{position:relative;overflow:hidden;border-color:rgba(168,85,255,.45);background:radial-gradient(ellipse at 95% 5%,rgba(168,85,255,.13),transparent 48%),linear-gradient(145deg,rgba(0,229,255,.06),rgba(168,85,255,.08)),var(--card)}
+.home-discover-kicker{font-family:Orbitron,sans-serif;color:var(--pu);font-size:.68rem;letter-spacing:.12em;font-weight:800}
+.home-discover p{color:var(--sub);font-size:.84rem;margin:5px 0 13px}
+.home-discover-button{width:100%;border:1px solid rgba(0,229,255,.55);border-radius:11px;padding:11px 15px;background:rgba(0,229,255,.09);color:var(--cy);font:inherit;font-weight:700;cursor:pointer}
+.home-discover-button:hover,.home-discover-button:focus-visible{background:rgba(0,229,255,.16);outline:2px solid var(--cy);outline-offset:2px}
+.home-discover-result{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;margin-top:13px;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.home-discover-result img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:9px;background:var(--card)}
+.home-discover-result h3{font-size:.9rem;line-height:1.45;margin:0 0 5px}
+.home-discover-result p{font-size:.75rem;line-height:1.5;margin:0 0 7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home-discover-result a{color:var(--cy);font-size:.78rem;font-weight:700;text-decoration:none}
+@media(max-width:380px){.home-discover-result{grid-template-columns:84px minmax(0,1fr);gap:9px}}
+
  .home-story-strip{width:100%;overflow:hidden;position:relative;padding:2px 0 8px;mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%)}
  .home-story-track{display:flex;align-items:flex-start;gap:9px;width:max-content;animation:homeStoriesRight 20s linear infinite;will-change:transform}
  .home-story-strip.is-paused .home-story-track,.home-story-strip:hover .home-story-track,.home-story-strip:focus-within .home-story-track{animation-play-state:paused}
@@ -381,6 +393,35 @@ function renderHome(m){
     viewport.addEventListener("focusin",pause);
     viewport.addEventListener("focusout",resume);
   }
+  const discover=homeSection(m,"Discover Something New");
+  discover.classList.add("card","home-discover");
+  discover.appendChild(el("div","home-discover-kicker","DISCOVER • EXPLORE • UNDERSTAND"));
+  discover.appendChild(el("p",null,"අද අහඹු ලෙස තෝරාගත් ලිපියක් කියවලා අලුත් දෙයක් සොයාගන්න."));
+  const discoverPool=posts.concat(classPosts).filter(p=>p&&p.id&&p.title);
+  let lastDiscoveredId=null;
+  const discoverButton=el("button","home-discover-button","🎲 Surprise Me!");
+  discoverButton.type="button";
+  const discoverResult=el("div","home-discover-result");
+  discoverResult.hidden=true;
+  discoverButton.onclick=()=>{
+    if(!discoverPool.length){discoverResult.textContent="තවම කියවීමට ලිපි නැහැ.";discoverResult.hidden=false;return}
+    let choices=discoverPool.filter(p=>p.id!==lastDiscoveredId);
+    if(!choices.length)choices=discoverPool;
+    const picked=choices[Math.floor(Math.random()*choices.length)];
+    lastDiscoveredId=picked.id;
+    discoverResult.textContent="";
+    const imageOk=typeof picked.image==="string"&&/^\\/uploads\\/[\\w.\\-]+$/.test(picked.image);
+    if(imageOk){const img=el("img");img.src=picked.image;img.alt=picked.title||"";img.loading="lazy";discoverResult.appendChild(img)}
+    const details=el("div");
+    details.appendChild(el("h3",null,picked.title||"Discover an article"));
+    const excerpt=String(picked.seo_description||picked.excerpt||picked.summary||picked.text||"").replace(/\\s+/g," ").trim();
+    if(excerpt)details.appendChild(el("p",null,excerpt.slice(0,180)));
+    const link=el("a",null,"Read Article →");link.href="/article/"+encodeURIComponent(picked.id)+"/";
+    details.appendChild(link);discoverResult.appendChild(details);discoverResult.hidden=false;
+  };
+  discover.appendChild(discoverButton);
+  discover.appendChild(discoverResult);
+
   const sciencePosts=sortedPosts.filter(p=>p.category==="science");
   const gamingPosts=sortedPosts.filter(p=>p.category==="gaming");
 
