@@ -2,6 +2,13 @@
   "name": "deep-dive-nexus",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "build": "node build.js" },
-  "devDependencies": { "yaml": "^2.8.1" }
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "yaml": "^2.8.1"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
 }
