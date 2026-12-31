@@ -180,6 +180,7 @@ main{max-width:660px;margin:0 auto;padding:14px 12px 60px}
 .reading-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:20;background:transparent;pointer-events:none}.reading-progress-fill{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cy),var(--pu));box-shadow:0 0 8px rgba(0,229,255,.45);transition:width .08s linear}
 .article-page{padding:18px 16px}.article-page h1{font-size:1.35rem;line-height:1.5;margin:0 0 8px}.article-page .article-image{width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px;margin:10px 0 16px}.article-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}.article-share{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}.article-share button{border:1px solid var(--line);border-radius:10px;padding:9px 14px;background:var(--card);color:var(--cy);font:inherit;font-weight:600;cursor:pointer}.article-back{background:none;border:0;color:var(--cy);font:inherit;cursor:pointer;padding:8px 0;margin-bottom:8px}
 .article-engagement{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--sub);font-size:.78rem}.article-engagement span{display:inline-flex;align-items:center;gap:5px}.article-engagement strong{color:var(--cy);font-weight:700}
+.article-like-row{display:flex;align-items:center;gap:10px;margin:12px 0 8px}.article-like-button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:var(--card);color:var(--text);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s,color .15s}.article-like-button:hover:not(:disabled){border-color:var(--cy)}.article-like-button.is-liked{border-color:var(--pu);background:rgba(168,85,255,.12);color:var(--pu)}.article-like-button:disabled{opacity:.65;cursor:wait}.article-like-count{font-size:.78rem;color:var(--sub)}
 
 @media(min-width:900px){.category-article-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.category-article-grid .card{min-width:0;margin:0}.video-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 
@@ -708,15 +709,47 @@ function renderArticle(m){
   engagement.setAttribute("aria-label","Article reading engagement tracking");
   engagement.appendChild(el("span",null,"📖 Reading engagement is measured anonymously to help improve DEEP DIVE NEXUS."));
   c.appendChild(engagement);
+  const likeRow=el("div","article-like-row");
+  const likeButton=el("button","article-like-button","♥ Like");
+  likeButton.type="button";likeButton.disabled=true;likeButton.setAttribute("aria-pressed","false");
+  const likeCount=el("span","article-like-count","Loading likes…");
+  likeRow.appendChild(likeButton);likeRow.appendChild(likeCount);c.appendChild(likeRow);
+  let currentLikeCount=0,hasLiked=false,likeReady=false;
+  const updateLikeUI=()=>{
+    likeButton.textContent=hasLiked?"♥ Liked":"♥ Like";
+    likeButton.classList.toggle("is-liked",hasLiked);
+    likeButton.setAttribute("aria-pressed",String(hasLiked));
+    likeCount.textContent=currentLikeCount.toLocaleString()+" "+(currentLikeCount===1?"Like":"Likes");
+    likeButton.disabled=!likeReady||hasLiked;
+  };
+  const likeEndpoint="/.netlify/functions/article-likes?id="+encodeURIComponent(p.id);
+  fetch(likeEndpoint,{method:"GET",credentials:"same-origin",cache:"no-store"})
+    .then(response=>{if(!response.ok)throw new Error("Unable to load likes");return response.json()})
+    .then(data=>{currentLikeCount=Number(data.count)||0;hasLiked=Boolean(data.liked);likeReady=true;updateLikeUI()})
+    .catch(()=>{likeCount.textContent="Likes unavailable";likeButton.disabled=true});
+  likeButton.addEventListener("click",async()=>{
+    if(!likeReady||hasLiked)return;
+    likeReady=false;likeButton.disabled=true;likeButton.textContent="Saving…";
+    try{
+      const response=await fetch(likeEndpoint,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:"{}"});
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||"Unable to save Like");
+      currentLikeCount=Number(data.count)||currentLikeCount;
+      hasLiked=Boolean(data.liked);likeReady=true;updateLikeUI();
+    }catch(error){likeReady=true;likeButton.textContent="♥ Try again";likeButton.disabled=false;likeCount.textContent="Could not save Like";}
+  });
+  const actions=el("div","article-share");
+  const copy=el("button",null,"Copy Article Link");
+  copy.type="button";
+  copy.onclick=async()=>{const url=location.href;try{await navigator.clipboard.writeText(url);copy.textContent="Link Copied!";}catch(e){const field=document.createElement("textarea");field.value=url;document.body.appendChild(field);field.select();document.execCommand("copy");field.remove();copy.textContent="Link Copied!";}};
+  const share=el("button",null,"Share Article");
+  share.type="button";
+  share.onclick=async()=>{const data={title:p.title||"DEEP DIVE NEXUS",text:p.title||"Read this article",url:location.href};if(navigator.share){try{await navigator.share(data)}catch(e){}}else copy.click()};
+  actions.appendChild(copy);actions.appendChild(share);c.appendChild(actions);
   if(window.__nexusEngagementCleanup)window.__nexusEngagementCleanup();
   window.__nexusEngagementCleanup=setupArticleEngagement(p.id,articleContent);
   renderRelatedArticles(c,p);
-  const actions=el("div","article-share");
-  const copy=el("button",null,"Copy Article Link");
-  copy.onclick=async()=>{const url=location.href;try{await navigator.clipboard.writeText(url);copy.textContent="Link Copied!";}catch(e){const field=document.createElement("textarea");field.value=url;document.body.appendChild(field);field.select();document.execCommand("copy");field.remove();copy.textContent="Link Copied!";}};
-  const share=el("button",null,"Share Article");
-  share.onclick=async()=>{const data={title:p.title||"DEEP DIVE NEXUS",text:p.title||"Read this article",url:location.href};if(navigator.share){try{await navigator.share(data)}catch(e){}}else copy.click()};
-  actions.appendChild(copy);actions.appendChild(share);c.appendChild(actions);m.appendChild(c);
+  m.appendChild(c);
 }
 
 function renderAbout(m){
