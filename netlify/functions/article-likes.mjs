@@ -33,7 +33,7 @@ async function hash(value) {
 
 function getLikesStore(context) {
   // Keep preview votes separate so testing a deploy preview cannot change production counts.
-  const isProduction = context?.deploy?.context === "production";
+  const isProduction = process.env.CONTEXT === "production";
   return getStore({
     name: isProduction ? "nexus-article-likes" : "nexus-article-likes-preview",
     consistency: "strong"
