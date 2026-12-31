@@ -738,15 +738,18 @@ function renderArticle(m){
       hasLiked=Boolean(data.liked);likeReady=true;updateLikeUI();
     }catch(error){likeReady=true;likeButton.textContent="♥ Try again";likeButton.disabled=false;likeCount.textContent="Could not save Like";}
   });
+  const actions=el("div","article-share");
+  const copy=el("button",null,"Copy Article Link");
+  copy.type="button";
+  copy.onclick=async()=>{const url=location.href;try{await navigator.clipboard.writeText(url);copy.textContent="Link Copied!";}catch(e){const field=document.createElement("textarea");field.value=url;document.body.appendChild(field);field.select();document.execCommand("copy");field.remove();copy.textContent="Link Copied!";}};
+  const share=el("button",null,"Share Article");
+  share.type="button";
+  share.onclick=async()=>{const data={title:p.title||"DEEP DIVE NEXUS",text:p.title||"Read this article",url:location.href};if(navigator.share){try{await navigator.share(data)}catch(e){}}else copy.click()};
+  actions.appendChild(copy);actions.appendChild(share);c.appendChild(actions);
   if(window.__nexusEngagementCleanup)window.__nexusEngagementCleanup();
   window.__nexusEngagementCleanup=setupArticleEngagement(p.id,articleContent);
   renderRelatedArticles(c,p);
-  const actions=el("div","article-share");
-  const copy=el("button",null,"Copy Article Link");
-  copy.onclick=async()=>{const url=location.href;try{await navigator.clipboard.writeText(url);copy.textContent="Link Copied!";}catch(e){const field=document.createElement("textarea");field.value=url;document.body.appendChild(field);field.select();document.execCommand("copy");field.remove();copy.textContent="Link Copied!";}};
-  const share=el("button",null,"Share Article");
-  share.onclick=async()=>{const data={title:p.title||"DEEP DIVE NEXUS",text:p.title||"Read this article",url:location.href};if(navigator.share){try{await navigator.share(data)}catch(e){}}else copy.click()};
-  actions.appendChild(copy);actions.appendChild(share);c.appendChild(actions);m.appendChild(c);
+  m.appendChild(c);
 }
 
 function renderAbout(m){
